@@ -220,20 +220,25 @@
       <div class="section-card">
         <h2>Destek Talebi Gönder</h2>
         <p>Sorularınız veya geri bildirimleriniz için formu doldurun. Bilgilerinizin nasıl kullanıldığı <a href="privacy.html">Gizlilik Politikası</a> sayfasındadır.</p>
-        <form id="supportForm" class="custom-form" action="https://docs.google.com/forms/d/e/1FAIpQLSe4z1TkJx_bNBdni5HZyrBEWaPV2-xcavglMQOsujcnc-uXvw/formResponse" method="POST" target="hidden_iframe">
+        <form id="supportForm" class="custom-form" action="https://docs.google.com/forms/d/e/1FAIpQLSe4z1TkJx_bNBdni5HZyrBEWaPV2-xcavglMQOsujcnc-uXvw/formResponse" method="POST">
+          <!-- Google Formu'nun "Şikayet" bölümü: 0 = ilk sayfa, 2 = Şikayet. FluxCell de aynı formu kullanır. -->
+          <input type="hidden" name="pageHistory" value="0,2">
+          <input type="hidden" name="fvv" value="1">
+          <input type="hidden" name="entry.1462216245" value="Şikayet">
+          <input type="hidden" name="entry.1868280193" id="subject">
+
           <label for="name">Adınız *</label>
-          <input type="text" id="name" name="entry.413142590" required placeholder="Adınız Soyadınız">
+          <input type="text" id="name" required placeholder="Adınız Soyadınız">
 
           <label for="email">E-posta Adresiniz *</label>
-          <input type="email" id="email" name="entry.357724947" required placeholder="ornek@email.com">
+          <input type="email" id="email" name="entry.1836174133" required placeholder="ornek@email.com">
 
           <label for="message">Mesajınız *</label>
-          <textarea id="message" name="entry.533240552" rows="6" required placeholder="Mesajınızı buraya yazın..."></textarea>
+          <textarea id="message" name="entry.2023914530" rows="6" required placeholder="Mesajınızı buraya yazın..."></textarea>
 
           <button type="submit" class="submit-btn">Gönder</button>
           <div id="formMessage" class="form-message" style="display:none;"></div>
         </form>
-        <iframe name="hidden_iframe" style="display:none;"></iframe>
       </div>
       <a href="tesbihat_pro.html" class="back-link">← Tesbihat Pro</a>
     `,
@@ -241,20 +246,25 @@
       <div class="section-card">
         <h2>Send Support Request</h2>
         <p>Fill out the form with your questions or feedback. See the <a href="privacy.html?lang=en">Privacy Policy</a> for how your information is used.</p>
-        <form id="supportForm" class="custom-form" action="https://docs.google.com/forms/d/e/1FAIpQLSe4z1TkJx_bNBdni5HZyrBEWaPV2-xcavglMQOsujcnc-uXvw/formResponse" method="POST" target="hidden_iframe">
+        <form id="supportForm" class="custom-form" action="https://docs.google.com/forms/d/e/1FAIpQLSe4z1TkJx_bNBdni5HZyrBEWaPV2-xcavglMQOsujcnc-uXvw/formResponse" method="POST">
+          <!-- Google Formu'nun "Şikayet" bölümü: 0 = ilk sayfa, 2 = Şikayet. FluxCell de aynı formu kullanır. -->
+          <input type="hidden" name="pageHistory" value="0,2">
+          <input type="hidden" name="fvv" value="1">
+          <input type="hidden" name="entry.1462216245" value="Şikayet">
+          <input type="hidden" name="entry.1868280193" id="subject">
+
           <label for="name">Your Name *</label>
-          <input type="text" id="name" name="entry.413142590" required placeholder="Your Full Name">
+          <input type="text" id="name" required placeholder="Your Full Name">
 
           <label for="email">Your Email *</label>
-          <input type="email" id="email" name="entry.357724947" required placeholder="example@email.com">
+          <input type="email" id="email" name="entry.1836174133" required placeholder="example@email.com">
 
           <label for="message">Your Message *</label>
-          <textarea id="message" name="entry.533240552" rows="6" required placeholder="Write your message here..."></textarea>
+          <textarea id="message" name="entry.2023914530" rows="6" required placeholder="Write your message here..."></textarea>
 
           <button type="submit" class="submit-btn">Send</button>
           <div id="formMessage" class="form-message" style="display:none;"></div>
         </form>
-        <iframe name="hidden_iframe" style="display:none;"></iframe>
       </div>
       <a href="tesbihat_pro.html?lang=en" class="back-link">← Tesbihat Pro</a>
     `
@@ -275,18 +285,47 @@
       // Attach form submit handler
       const form = document.getElementById('supportForm');
       if (form) {
-        form.addEventListener('submit', function () {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
           const formMessage = document.getElementById('formMessage');
           const submitBtn = form.querySelector('.submit-btn');
+          const submitText = submitBtn.textContent;
 
-          setTimeout(function () {
-            formMessage.textContent = lang === 'tr' ?
-              'Mesajınız başarıyla gönderildi! Teşekkür ederiz.' :
-              'Your message has been sent successfully! Thank you.';
-            formMessage.className = 'form-message success';
+          // Formda ad alanı yok; ad, konu satırında gider.
+          document.getElementById('subject').value =
+            'Tesbihat Pro – ' + document.getElementById('name').value.trim();
+
+          function showMessage(type, text) {
+            formMessage.textContent = text;
+            formMessage.className = 'form-message ' + type;
             formMessage.style.display = 'block';
-            form.reset();
-          }, 1000);
+          }
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = lang === 'tr' ? 'Gönderiliyor...' : 'Sending...';
+
+          // no-cors: Google'ın yanıtı okunamaz, yalnızca bağlantı hatası yakalanır.
+          // Google Formu'ndaki sorular değişirse alan kimliklerini burada da güncelle.
+          fetch(form.action, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: new URLSearchParams(new FormData(form))
+          })
+            .then(function () {
+              showMessage('success', lang === 'tr' ?
+                'Mesajınız gönderildi. Teşekkür ederiz.' :
+                'Your message has been sent. Thank you.');
+              form.reset();
+            })
+            .catch(function () {
+              showMessage('error', lang === 'tr' ?
+                'Mesaj gönderilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.' :
+                'Your message could not be sent. Check your internet connection and try again.');
+            })
+            .finally(function () {
+              submitBtn.disabled = false;
+              submitBtn.textContent = submitText;
+            });
         });
       }
     }
