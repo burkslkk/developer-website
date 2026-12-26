@@ -220,21 +220,15 @@
       <div class="section-card">
         <h2>Destek Talebi Gönder</h2>
         <p>Sorularınız veya geri bildirimleriniz için formu doldurun. Bilgilerinizin nasıl kullanıldığı <a href="privacy.html">Gizlilik Politikası</a> sayfasındadır.</p>
-        <form id="supportForm" class="custom-form" action="https://docs.google.com/forms/d/e/1FAIpQLSe4z1TkJx_bNBdni5HZyrBEWaPV2-xcavglMQOsujcnc-uXvw/formResponse" method="POST">
-          <!-- Google Formu'nun "Şikayet" bölümü: 0 = ilk sayfa, 2 = Şikayet. FluxCell de aynı formu kullanır. -->
-          <input type="hidden" name="pageHistory" value="0,2">
-          <input type="hidden" name="fvv" value="1">
-          <input type="hidden" name="entry.1462216245" value="Şikayet">
-          <input type="hidden" name="entry.1868280193" id="subject">
-
+        <form id="supportForm" class="custom-form" action="https://docs.google.com/forms/d/e/1FAIpQLSfPWdP4lzzNE_ee9cUQVpKFfjRdSfI9Iq3NwA_T1bqVvS5KHQ/formResponse" method="POST">
           <label for="name">Adınız *</label>
-          <input type="text" id="name" required placeholder="Adınız Soyadınız">
+          <input type="text" id="name" name="entry.712466969" required placeholder="Adınız Soyadınız">
 
           <label for="email">E-posta Adresiniz *</label>
-          <input type="email" id="email" name="entry.1836174133" required placeholder="ornek@email.com">
+          <input type="email" id="email" name="entry.275085137" required placeholder="ornek@email.com">
 
           <label for="message">Mesajınız *</label>
-          <textarea id="message" name="entry.2023914530" rows="6" required placeholder="Mesajınızı buraya yazın..."></textarea>
+          <textarea id="message" name="entry.1589454938" rows="6" required placeholder="Mesajınızı buraya yazın..."></textarea>
 
           <button type="submit" class="submit-btn">Gönder</button>
           <div id="formMessage" class="form-message" style="display:none;"></div>
@@ -246,21 +240,15 @@
       <div class="section-card">
         <h2>Send Support Request</h2>
         <p>Fill out the form with your questions or feedback. See the <a href="privacy.html?lang=en">Privacy Policy</a> for how your information is used.</p>
-        <form id="supportForm" class="custom-form" action="https://docs.google.com/forms/d/e/1FAIpQLSe4z1TkJx_bNBdni5HZyrBEWaPV2-xcavglMQOsujcnc-uXvw/formResponse" method="POST">
-          <!-- Google Formu'nun "Şikayet" bölümü: 0 = ilk sayfa, 2 = Şikayet. FluxCell de aynı formu kullanır. -->
-          <input type="hidden" name="pageHistory" value="0,2">
-          <input type="hidden" name="fvv" value="1">
-          <input type="hidden" name="entry.1462216245" value="Şikayet">
-          <input type="hidden" name="entry.1868280193" id="subject">
-
+        <form id="supportForm" class="custom-form" action="https://docs.google.com/forms/d/e/1FAIpQLSfPWdP4lzzNE_ee9cUQVpKFfjRdSfI9Iq3NwA_T1bqVvS5KHQ/formResponse" method="POST">
           <label for="name">Your Name *</label>
-          <input type="text" id="name" required placeholder="Your Full Name">
+          <input type="text" id="name" name="entry.712466969" required placeholder="Your Full Name">
 
           <label for="email">Your Email *</label>
-          <input type="email" id="email" name="entry.1836174133" required placeholder="example@email.com">
+          <input type="email" id="email" name="entry.275085137" required placeholder="example@email.com">
 
           <label for="message">Your Message *</label>
-          <textarea id="message" name="entry.2023914530" rows="6" required placeholder="Write your message here..."></textarea>
+          <textarea id="message" name="entry.1589454938" rows="6" required placeholder="Write your message here..."></textarea>
 
           <button type="submit" class="submit-btn">Send</button>
           <div id="formMessage" class="form-message" style="display:none;"></div>
@@ -291,10 +279,6 @@
           const submitBtn = form.querySelector('.submit-btn');
           const submitText = submitBtn.textContent;
 
-          // Formda ad alanı yok; ad, konu satırında gider.
-          document.getElementById('subject').value =
-            'Tesbihat Pro – ' + document.getElementById('name').value.trim();
-
           function showMessage(type, text) {
             formMessage.textContent = text;
             formMessage.className = 'form-message ' + type;
@@ -305,7 +289,7 @@
           submitBtn.textContent = lang === 'tr' ? 'Gönderiliyor...' : 'Sending...';
 
           // no-cors: Google'ın yanıtı okunamaz, yalnızca bağlantı hatası yakalanır.
-          // Google Formu'ndaki sorular değişirse alan kimliklerini burada da güncelle.
+          // "Tesbihat Pro Destek" formundaki sorular değişirse alan kimliklerini burada da güncelle.
           fetch(form.action, {
             method: 'POST',
             mode: 'no-cors',
