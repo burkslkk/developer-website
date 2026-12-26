@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 
 <head>
   <meta charset="UTF-8">
-  <title>Privacy Policy – Tesbihat Pro</title>
+  <title>Gizlilik Politikası – Tesbihat Pro</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
     body {
@@ -36,7 +36,8 @@
       margin-bottom: 15px;
     }
 
-    p {
+    p,
+    li {
       line-height: 1.8;
       font-size: 16px;
       color: #000000;
@@ -106,6 +107,18 @@
       color: #0052a3;
       text-decoration: underline;
     }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: #000000;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .back-link:hover {
+      color: #16502d;
+    }
   </style>
 </head>
 
@@ -119,7 +132,7 @@
       </div>
     </div>
 
-    <h1>Privacy Policy</h1>
+    <h1>Gizlilik Politikası</h1>
 
     <div id="content"></div>
   </div>
@@ -128,141 +141,220 @@
     const data = {
       tr: `
     <div class="section-card">
-      <p><strong>Son güncellenme tarihi: 28 Aralık 2025</strong></p>
+      <p><strong>Son güncellenme tarihi: 26 Aralık 2026</strong></p>
       <p>
-        <strong>Tesbihat Pro</strong> uygulamasını kullandığınız için teşekkür ederiz. Bu gizlilik politikası, uygulamamızı kullandığınızda verilerinizin nasıl toplandığını, kullanıldığını ve paylaşıldığını açıklar.
+        Bu politika, BuSa Hub Studio tarafından geliştirilen <strong>Tesbihat Pro</strong> mobil uygulamasının (iOS ve Android) ve destek sayfasının hangi verileri, ne için kullandığını ve kimlere gönderdiğini açıklar.
       </p>
-    </div>
-
-    <div class="section-card">
-      <h2>1. Toplanan Bilgiler ve İzinler</h2>
-      <p>Uygulamamızın temel fonksiyonlarını yerine getirebilmesi için belirli izinlere ve verilere ihtiyaç duymaktayız:</p>
-      
-      <h3>a. Konum Bilgisi (Location)</h3>
-      <p>Uygulamamız, aşağıdaki özellikleri sağlamak amacıyla hassas veya yaklaşık konum bilgilerinize erişim talep edebilir:</p>
+      <p><strong>Kısaca:</strong></p>
       <ul>
-        <li><strong>Namaz Vakitleri:</strong> Bulunduğunuz konuma göre doğru namaz vakitlerini hesaplamak için.</li>
-        <li><strong>Kıble Yönü:</strong> Bulunduğunuz konumdan Kabe'ye olan yönü göstermek için.</li>
-        <li><strong>Yakındaki Camiler:</strong> Çevrenizdeki camileri harita üzerinde gösterebilmek için.</li>
+        <li>Üyelik yoktur; uygulama adınızı, e-postanızı ya da telefon numaranızı istemez.</li>
+        <li>Kendi sunucumuz yoktur. Sayaçlarınız ve ayarlarınız telefonunuzda saklanır.</li>
+        <li>Konum izni verirseniz konumunuz; hava durumu, yakındaki camiler ve il/ilçe adı için aşağıda yazılı servislere gönderilir.</li>
+        <li>Uygulamada Google AdMob reklamları gösterilir.</li>
       </ul>
-      <p>Konum verileri <strong>yalnızca cihazınızda işlenir</strong> ve namaz vakti hesaplamaları için kullanılır. Bu veriler (reklam servisleri hariç, aşağıya bakınız) sunucularımızda saklanmaz veya üçüncü taraflarla doğrudan paylaşılmaz.</p>
-
-      <h3>b. İnternet Erişimi</h3>
-      <p>Uygulama, harita verilerini yüklemek, reklam gösterimi yapmak ve (varsa) çevrimiçi içerikleri güncellemek için internet bağlantınızı kullanır.</p>
     </div>
 
     <div class="section-card">
-      <h2>2. Üçüncü Taraf Hizmetler</h2>
-      <p>Uygulamamızda deneyiminizi geliştirmek ve uygulamayı ücretsiz sunabilmek için üçüncü taraf hizmet sağlayıcıları kullanmaktayız. Bu sağlayıcılar, kendi gizlilik politikalarına tabi olarak belirli verileri toplayabilir.</p>
-
-      <h3>a. Google AdMob</h3>
-      <p>Uygulamamızda reklam göstermek için Google AdMob kullanıyoruz. Google, reklamları kişiselleştirmek ve reklam performansını ölçmek amacıyla cihaz kimliği (Advertising ID), çerezler ve kullanım verilerini toplayabilir.</p>
+      <h2>1. Konum Bilgisi</h2>
+      <p>Konumunuza yalnızca izin verirseniz ve yalnızca uygulama açıkken erişilir. Arka planda konum alınmaz. Konumunuz şunlar için kullanılır:</p>
       <ul>
-        <li>Google'ın verileri nasıl kullandığı hakkında daha fazla bilgi için: <a href="https://policies.google.com/technologies/partner-sites" target="_blank">Google Gizlilik ve Şartlar</a></li>
+        <li><strong>İl ve ilçe adı:</strong> Koordinatlarınız telefonunuzun adres servisine (iOS'ta Apple, Android'de Google) gönderilir. Namaz vakitleri bulunan ile göre gösterilir.</li>
+        <li><strong>Hava durumu:</strong> Koordinatlarınız Open-Meteo servisine gönderilir.</li>
+        <li><strong>Yakındaki camiler:</strong> Bu ekranı açtığınızda koordinatlarınız, 2 km çevrenizdeki camileri bulmak için OpenStreetMap verisini sunan Overpass API sunucularına gönderilir.</li>
+        <li><strong>Harita:</strong> Harita görüntüleri MapTiler'dan yüklenir; MapTiler baktığınız bölgeyi ve IP adresinizi görür.</li>
+        <li><strong>Kıble yönü:</strong> Telefonunuzda hesaplanır; bu hesap için konumunuz gönderilmez.</li>
       </ul>
-
-      <h3>b. Harita Servisleri</h3>
-      <p>Yakındaki camileri göstermek ve konum bazlı hizmetler için harita altyapısı (örneğin OpenStreetMap veya benzeri) kullanılmaktadır. Harita kullanımı sırasında IP adresiniz ve konum bilginiz servis sağlayıcı tarafından işlenebilir.</p>
+      <p>Konum geçmişiniz tutulmaz ve konumunuzu reklam servisine biz iletmeyiz. İzin vermezseniz konuma bağlı özellikler çalışmaz, diğer bölümleri kullanmaya devam edebilirsiniz.</p>
     </div>
 
     <div class="section-card">
-      <h2>3. Veri Güvenliği</h2>
+      <h2>2. Diğer İzinler</h2>
+      <ul>
+        <li><strong>Bildirim:</strong> Namaz vakti, günün ayeti ve dini gün hatırlatmaları için. Bildirimler telefonunuzda planlanır, sunucudan gönderilmez.</li>
+        <li><strong>Alarmlar ve hatırlatıcılar (Android):</strong> Vakit bildirimlerinin tam saatinde gelmesi için.</li>
+        <li><strong>Açılışta çalışma (Android):</strong> Telefon yeniden başlayınca bildirimleri yeniden kurmak için.</li>
+        <li><strong>Titreşim:</strong> Tesbih, zikirmatik ve kıble ekranları için.</li>
+        <li><strong>İnternet:</strong> Hava durumu, harita, cami arama, reklamlar, uygulamada bulunmayan günlerin namaz vakitleri ve yeni sürüm denetimi için.</li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <h2>3. Reklamlar (Google AdMob)</h2>
+      <p>Uygulamayı ücretsiz sunabilmek için Google AdMob reklamları gösteriyoruz. Google; IP adresinizi (yaklaşık konum çıkarmak için de kullanılabilir), cihaz bilgilerinizi, reklamlarla etkileşiminizi, tanılama verilerini ve Android'de reklam kimliğinizi toplayabilir. Bu verileri reklam göstermek, kişiselleştirmek, ölçmek ve sahteciliği önlemek için kullanabilir.</p>
+      <p>Uygulama iOS'ta takip izni istemez; bu nedenle iOS 14.5 ve sonrasında reklam kimliğinize (IDFA) erişilmez.</p>
+      <p>Android'de reklam kimliğinizi telefonunuzun <strong>Ayarlar → Google → Reklamlar</strong> bölümünden sıfırlayabilir ya da silebilirsiniz. Menü adları telefona göre değişebilir.</p>
+      <p>Ayrıntılar: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google, iş ortağı uygulamalardaki verileri nasıl kullanır?</a></p>
+    </div>
+
+    <div class="section-card">
+      <h2>4. Kullandığımız Servisler</h2>
+      <p>Bir servise bağlanıldığında IP adresiniz de o servise ulaşır. Servisler verileri kendi politikalarına göre işler:</p>
+      <ul>
+        <li><strong>Google AdMob</strong> (reklam), <strong>Android adres servisi</strong> ve <strong>Google Formlar</strong> (destek): <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Gizlilik Politikası</a></li>
+        <li><strong>Apple adres servisi</strong> (iOS): <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Gizlilik Politikası</a></li>
+        <li><strong>Open-Meteo</strong> (hava durumu): <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">Koşullar ve gizlilik</a></li>
+        <li><strong>MapTiler</strong> (harita): <a href="https://www.maptiler.com/privacy-policy/" target="_blank" rel="noopener">Gizlilik politikası</a></li>
+        <li><strong>Overpass API</strong> (cami arama): overpass-api.de ve kumi.systems sunucuları</li>
+        <li><strong>Aladhan</strong> (uygulamada bulunmayan günlerin namaz vakitleri): Konumunuz değil, yalnızca ilinizin sabit koordinatları gönderilir.</li>
+        <li><strong>App Store ve Google Play</strong>: Yeni sürüm olup olmadığına bakmak için.</li>
+      </ul>
+      <p>Bir cami için yol tarifi istediğinizde Google Haritalar açılır; uygulama yalnızca caminin koordinatlarını iletir. Bu servislerin sunucuları Türkiye dışında olabilir; bu durumda yukarıda yazılı veriler yurt dışında işlenir.</p>
+    </div>
+
+    <div class="section-card">
+      <h2>5. Telefonunuzda Saklanan Veriler</h2>
+      <p>Tesbih ve zikirmatik sayıları, Kur'an'da kaldığınız yer, seçtiğiniz il, bildirim ve görünüm ayarlarınız ile indirilen namaz vakitleri telefonunuzda saklanır. Bu verilere biz erişemeyiz.</p>
+      <p>Uygulamayı sildiğinizde bu veriler telefonunuzdan silinir. Telefonunuzun iCloud ya da Google yedeklemesi açıksa bir kopyası kendi yedeğinizde kalabilir.</p>
+    </div>
+
+    <div class="section-card">
+      <h2>6. Destek Formu</h2>
+      <p>Destek sayfasındaki formu doldurursanız yazdığınız ad, e-posta adresi ve mesaj Google Formlar üzerinden bize ulaşır. Bu bilgileri yalnızca talebinizi yanıtlamak için kullanırız. Silinmesini aynı formdan isteyebilirsiniz.</p>
+    </div>
+
+    <div class="section-card">
+      <h2>7. Haklarınız ve Seçimleriniz</h2>
+      <ul>
+        <li>Konum ve bildirim izinlerini telefonunuzun ayarlarından istediğiniz zaman kapatabilirsiniz.</li>
+        <li>6698 sayılı KVKK'nın 11. maddesi uyarınca verilerinizin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltilmesini ya da silinmesini isteme ve işlenmesine itiraz etme haklarına sahipsiniz. Yaşadığınız ülkenin yasaları size başka haklar da tanıyabilir.</li>
+        <li>Bu haklar için <a href="support.html">destek formundan</a> bize yazabilirsiniz. Kişisel Verileri Koruma Kurulu'na şikâyette de bulunabilirsiniz.</li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <h2>8. Çocukların Gizliliği</h2>
       <p>
-        Kullanıcı verilerinin güvenliğine önem veriyoruz. Tesbihat Pro, kişisel verilerinizi (isim, e-posta vb.) <strong>toplamaz</strong> ve <strong>saklamaz</strong>. Zikir sayaçları ve ayarlarınız gibi veriler cihazınızın yerel hafızasında (Shared Preferences) saklanır ve uygulamayı sildiğinizde bu veriler kaybolabilir.
+        Uygulama genel izleyici kitlesine yöneliktir; 13 yaşın altındaki çocuklardan bilerek kişisel bilgi toplamayız. Çocuğunuzun destek formundan bize bilgi gönderdiğini düşünüyorsanız bize yazın, bu bilgileri silelim.
       </p>
     </div>
 
     <div class="section-card">
-      <h2>4. Çocukların Gizliliği</h2>
+      <h2>9. Bu Politikadaki Değişiklikler</h2>
       <p>
-        Uygulamamız 13 yaşın altındaki çocuklardan bilerek kişisel bilgi toplamaz. Eğer bir ebeveynseniz ve çocuğunuzun bize bilgi sağladığını fark ederseniz, lütfen bizimle iletişime geçin.
+        Bu politikayı uygulama değiştikçe güncelleyebiliriz. Yeni metin bu sayfada yayımlanır ve en üstteki tarih değişir.
       </p>
     </div>
 
     <div class="section-card">
-      <h2>5. Bu Politikadaki Değişiklikler</h2>
+      <h2>10. İletişim</h2>
       <p>
-        Gizlilik politikamızı zaman zaman güncelleyebiliriz. Herhangi bir değişiklik olması durumunda, yeni gizlilik politikasını bu sayfada yayınlayarak sizi bilgilendireceğiz. Değişiklikler yayınlandığı andan itibaren geçerli olur.
+        BuSa Hub Studio<br>
+        Sorularınız ve talepleriniz için: <a href="support.html">Uygulama Desteği</a>
       </p>
     </div>
 
-    <div class="section-card">
-      <h2>6. İletişim</h2>
-      <p>
-        Gizlilik politikamızla ilgili herhangi bir sorunuz veya öneriniz varsa, destek kısmından bizimle iletişime geçmekten çekinmeyin.
-      </p>
-    </div>
+    <a href="tesbihat_pro.html" class="back-link">← Tesbihat Pro</a>
   `,
       en: `
     <div class="section-card">
-      <p><strong>Last Updated: December 28, 2025</strong></p>
+      <p><strong>Last Updated: December 26, 2026</strong></p>
       <p>
-        Thank you for using <strong>Tesbihat Pro</strong>. This privacy policy explains how your data is collected, used, and shared when you use our application.
+        This policy explains which data the <strong>Tesbihat Pro</strong> mobile app (iOS and Android), developed by BuSa Hub Studio, and its support page use, why they use it, and who receives it.
       </p>
-    </div>
-
-    <div class="section-card">
-      <h2>1. Collected Information and Permissions</h2>
-      <p>We require certain permissions and data to perform the basic functions of our application:</p>
-      
-      <h3>a. Location Information</h3>
-      <p>Our application may request access to your precise or approximate location information to provide the following features:</p>
+      <p><strong>In short:</strong></p>
       <ul>
-        <li><strong>Prayer Times:</strong> To calculate accurate prayer times based on your current location.</li>
-        <li><strong>Qibla Direction:</strong> To show the direction to the Kaaba from your current location.</li>
-        <li><strong>Nearby Mosques:</strong> To show mosques around you on the map.</li>
+        <li>There are no accounts; the app does not ask for your name, email, or phone number.</li>
+        <li>We do not run our own servers. Your counters and settings are stored on your phone.</li>
+        <li>If you allow location access, your location is sent to the services listed below for weather, nearby mosques, and the name of your province and district.</li>
+        <li>The app shows Google AdMob ads.</li>
       </ul>
-      <p>Location data is <strong>processed only on your device</strong> and used for prayer time calculations. This data is not stored on our servers or directly shared with third parties (except for ad services, see below).</p>
-
-      <h3>b. Internet Access</h3>
-      <p>The application uses your internet connection to load map data, display ads, and update online content (if any).</p>
     </div>
 
     <div class="section-card">
-      <h2>2. Third-Party Services</h2>
-      <p>We use third-party service providers to improve your experience and offer the application for free. These providers may collect certain data subject to their own privacy policies.</p>
-
-      <h3>a. Google AdMob</h3>
-      <p>We use Google AdMob to display ads in our application. Google may collect device ID (Advertising ID), cookies, and usage data to personalize ads and measure ad performance.</p>
+      <h2>1. Location Information</h2>
+      <p>Your location is accessed only if you give permission and only while the app is open. It is never accessed in the background. It is used for:</p>
       <ul>
-        <li>For more information on how Google uses data: <a href="https://policies.google.com/technologies/partner-sites" target="_blank">Google Privacy & Terms</a></li>
+        <li><strong>Province and district name:</strong> Your coordinates are sent to your phone's address service (Apple on iOS, Google on Android). Prayer times are shown for the province found.</li>
+        <li><strong>Weather:</strong> Your coordinates are sent to Open-Meteo.</li>
+        <li><strong>Nearby mosques:</strong> When you open this screen, your coordinates are sent to Overpass API servers, which provide OpenStreetMap data, to find mosques within 2 km of you.</li>
+        <li><strong>Map:</strong> Map images are loaded from MapTiler, which sees the area you are viewing and your IP address.</li>
+        <li><strong>Qibla direction:</strong> Calculated on your phone; your location is not sent anywhere for this calculation.</li>
       </ul>
-
-      <h3>b. Map Services</h3>
-      <p>Map infrastructure (e.g., OpenStreetMap or similar) is used to show nearby mosques and for location-based services. During map usage, your IP address and location information may be processed by the service provider.</p>
+      <p>We do not keep a location history, and we do not pass your location to the ad service. If you do not give permission, location-based features will not work, but you can keep using the rest of the app.</p>
     </div>
 
     <div class="section-card">
-      <h2>3. Data Security</h2>
+      <h2>2. Other Permissions</h2>
+      <ul>
+        <li><strong>Notifications:</strong> For prayer time, verse of the day, and religious day reminders. Notifications are scheduled on your phone, not sent from a server.</li>
+        <li><strong>Alarms and reminders (Android):</strong> So that prayer time notifications arrive exactly on time.</li>
+        <li><strong>Run at startup (Android):</strong> To reschedule notifications after your phone restarts.</li>
+        <li><strong>Vibration:</strong> For the tasbih, dhikr counter, and qibla screens.</li>
+        <li><strong>Internet:</strong> For weather, maps, mosque search, ads, prayer times for days not included in the app, and checking for new versions.</li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <h2>3. Ads (Google AdMob)</h2>
+      <p>We show Google AdMob ads so that we can offer the app for free. Google may collect your IP address (which may also be used to estimate your approximate location), device information, your interactions with ads, diagnostic data, and, on Android, your advertising ID. It may use this data to show, personalize, and measure ads and to prevent fraud.</p>
+      <p>On iOS the app does not ask for tracking permission, so your advertising identifier (IDFA) is not accessed on iOS 14.5 and later.</p>
+      <p>On Android you can reset or delete your advertising ID under <strong>Settings → Google → Ads</strong>. Menu names may vary by phone.</p>
+      <p>Details: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites or apps that use its services</a></p>
+    </div>
+
+    <div class="section-card">
+      <h2>4. Services We Use</h2>
+      <p>Whenever the app connects to a service, that service also receives your IP address. Each service processes data under its own policy:</p>
+      <ul>
+        <li><strong>Google AdMob</strong> (ads), the <strong>Android address service</strong>, and <strong>Google Forms</strong> (support): <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
+        <li><strong>Apple address service</strong> (iOS): <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Privacy Policy</a></li>
+        <li><strong>Open-Meteo</strong> (weather): <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">Terms and privacy</a></li>
+        <li><strong>MapTiler</strong> (map): <a href="https://www.maptiler.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></li>
+        <li><strong>Overpass API</strong> (mosque search): servers at overpass-api.de and kumi.systems</li>
+        <li><strong>Aladhan</strong> (prayer times for days not included in the app): Only the fixed coordinates of your province are sent, not your location.</li>
+        <li><strong>App Store and Google Play</strong>: To check whether a new version is available.</li>
+      </ul>
+      <p>When you ask for directions to a mosque, Google Maps opens; the app passes on only the mosque's coordinates. These services may have servers outside Türkiye, in which case the data described above is processed abroad.</p>
+    </div>
+
+    <div class="section-card">
+      <h2>5. Data Stored on Your Phone</h2>
+      <p>Your tasbih and dhikr counts, your last position in the Quran, the province you selected, your notification and display settings, and downloaded prayer times are stored on your phone. We cannot access this data.</p>
+      <p>Deleting the app deletes this data from your phone. If iCloud or Google backup is turned on, a copy may remain in your own backup.</p>
+    </div>
+
+    <div class="section-card">
+      <h2>6. Support Form</h2>
+      <p>If you fill out the form on the support page, the name, email address, and message you enter reach us through Google Forms. We use this information only to respond to your request. You can ask us to delete it using the same form.</p>
+    </div>
+
+    <div class="section-card">
+      <h2>7. Your Rights and Choices</h2>
+      <ul>
+        <li>You can turn off location and notification permissions in your phone's settings at any time.</li>
+        <li>Under Article 11 of the Turkish Personal Data Protection Law (KVKK, No. 6698), you have the right to learn whether your data is processed, request information, request its correction or deletion, and object to its processing. The laws of your country may give you additional rights.</li>
+        <li>To use these rights, write to us through the <a href="support.html?lang=en">support form</a>. You may also file a complaint with the Turkish Personal Data Protection Board.</li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <h2>8. Children's Privacy</h2>
       <p>
-        We value the security of user data. Tesbihat Pro <strong>does not collect</strong> or <strong>store</strong> your personal data (name, email, etc.). Data such as dhikr counters and your settings are stored in your device's local memory (Shared Preferences) and this data may be lost if you delete the application.
+        The app is intended for a general audience; we do not knowingly collect personal information from children under 13. If you believe your child has sent us information through the support form, write to us and we will delete it.
       </p>
     </div>
 
     <div class="section-card">
-      <h2>4. Children's Privacy</h2>
+      <h2>9. Changes to This Policy</h2>
       <p>
-        Our application does not knowingly collect personal information from children under the age of 13. If you are a parent and realize that your child has provided us with information, please contact us.
+        We may update this policy as the app changes. The new text is published on this page and the date at the top is updated.
       </p>
     </div>
 
     <div class="section-card">
-      <h2>5. Changes to This Policy</h2>
+      <h2>10. Contact</h2>
       <p>
-        We may update our privacy policy from time to time. In case of any changes, we will notify you by posting the new privacy policy on this page. Changes become effective as soon as they are published.
+        BuSa Hub Studio<br>
+        For questions and requests: <a href="support.html?lang=en">App Support</a>
       </p>
     </div>
 
-    <div class="section-card">
-      <h2>6. Contact</h2>
-      <p>
-        If you have any questions or suggestions regarding our privacy policy, do not hesitate to contact us via the support section.
-      </p>
-    </div>
+    <a href="tesbihat_pro.html?lang=en" class="back-link">← Tesbihat Pro</a>
   `
     };
 
     function setLang(lang) {
+      document.documentElement.lang = lang;
       document.getElementById("content").innerHTML = data[lang];
 
       // Update h1 heading based on language
@@ -282,7 +374,7 @@
       });
     }
 
-    setLang("en");
+    setLang(new URLSearchParams(location.search).get("lang") === "en" ? "en" : "tr");
   </script>
 
 </body>

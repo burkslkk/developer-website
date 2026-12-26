@@ -276,15 +276,14 @@
             <div class="feature-item">
                 <div class="feature-name">Zikirmatik</div>
                 <div class="feature-description">
-                    Kendi zikirlerinizi oluşturabilir, sesli ve titreşimli olarak takip edebilirsiniz; dilediğinizde
-                    kaydedebilirsiniz.
+                    Sesli ve titreşimli dijital zikirmatikle zikrinizi sayın; toplam sayınız siz sıfırlayana kadar saklanır.
                 </div>
             </div>
 
             <div class="feature-item">
                 <div class="feature-name">Namaz Vakitleri</div>
                 <div class="feature-description">
-                    Günlük namaz vakitlerini otomatik olarak görüntüleyin ve hatırlatıcılar ile kaçırmayın.
+                    Türkiye'nin 81 ili için namaz vakitlerini görüntüleyin ve hatırlatıcılar ile kaçırmayın.
                 </div>
             </div>
 
@@ -306,6 +305,27 @@
                 <div class="feature-name">Dini Günler</div>
                 <div class="feature-description">
                     Önemli dini günleri ve özel ibadetleri takip edin.
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-name">Kütüphane</div>
+                <div class="feature-description">
+                    Dualar, zikirler, hadisler, ibadet rehberi ve beş vaktin tesbihatı tek yerde.
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-name">Günün Ayeti</div>
+                <div class="feature-description">
+                    Ana sayfada her gün bir ayet ve meali; isterseniz sabah bildirimiyle.
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-name">Hava Durumu</div>
+                <div class="feature-description">
+                    Bulunduğunuz yerin üç günlük hava durumunu ana sayfada görün.
                 </div>
             </div>
         </div>
@@ -330,8 +350,10 @@
         <footer>
             <a href="privacy.html">Gizlilik Politikası</a>
             <a href="support.html">Uygulama Desteği</a>
+            <br>
+            <a href="../index.html" class="back-link">← Ana Sayfa</a>
             <br><br>
-            © 2025 BuSa Hub Studio
+            © 2025–2026 BuSa Hub Studio
         </footer>
     `,
             en: `
@@ -377,14 +399,14 @@
             <div class="feature-item">
                 <div class="feature-name">Dhikr Counter</div>
                 <div class="feature-description">
-                    Create your own dhikr, track them with audio and vibration; save them whenever you want.
+                    Count your dhikr with a digital counter that has sound and vibration; your total is kept until you reset it.
                 </div>
             </div>
 
             <div class="feature-item">
                 <div class="feature-name">Prayer Times</div>
                 <div class="feature-description">
-                    Automatically view daily prayer times and never miss them with reminders.
+                    View prayer times for all 81 provinces of Türkiye and never miss them with reminders.
                 </div>
             </div>
 
@@ -408,6 +430,27 @@
                     Track important religious days and special worship.
                 </div>
             </div>
+
+            <div class="feature-item">
+                <div class="feature-name">Library</div>
+                <div class="feature-description">
+                    Prayers, dhikr, hadiths, a worship guide, and the tasbihat of the five daily prayers in one place.
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-name">Verse of the Day</div>
+                <div class="feature-description">
+                    A verse and its translation on the home page every day, with an optional morning notification.
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-name">Weather</div>
+                <div class="feature-description">
+                    See the three-day forecast for your location on the home page.
+                </div>
+            </div>
         </div>
 
         <div class="closing-text">
@@ -424,15 +467,18 @@
         </div>
 
         <footer>
-            <a href="privacy.html">Privacy Policy</a>
-            <a href="support.html">App Support</a>
+            <a href="privacy.html?lang=en">Privacy Policy</a>
+            <a href="support.html?lang=en">App Support</a>
+            <br>
+            <a href="../index.html" class="back-link">← Home</a>
             <br><br>
-            © 2025 BuSa Hub Studio
+            © 2025–2026 BuSa Hub Studio
         </footer>
     `
         };
 
         function setLang(lang) {
+            document.documentElement.lang = lang;
             document.getElementById("content").innerHTML = data[lang];
 
             // Update active button
@@ -444,7 +490,7 @@
             });
         }
 
-        setLang("en");
+        setLang(new URLSearchParams(location.search).get("lang") === "en" ? "en" : "tr");
     </script>
 
 </body>

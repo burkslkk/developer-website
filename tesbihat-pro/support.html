@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 
 <head>
   <meta charset="UTF-8">
-  <title>App Support – Tesbihat Pro</title>
+  <title>Uygulama Desteği – Tesbihat Pro</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
     body {
@@ -180,6 +180,18 @@
       color: #000000;
       text-align: center;
     }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: #000000;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .back-link:hover {
+      color: #16502d;
+    }
   </style>
 </head>
 
@@ -193,12 +205,12 @@
       </div>
     </div>
 
-    <h1 id="main-title">App Support</h1>
+    <h1 id="main-title">Uygulama Desteği</h1>
 
     <div id="content"></div>
 
     <footer>
-      © 2025 BuSa Hub Studio
+      © 2025–2026 BuSa Hub Studio
     </footer>
   </div>
 
@@ -207,7 +219,7 @@
       tr: `
       <div class="section-card">
         <h2>Destek Talebi Gönder</h2>
-        <p>Sorularınız veya geri bildirimleriniz için formu doldurun.</p>
+        <p>Sorularınız veya geri bildirimleriniz için formu doldurun. Bilgilerinizin nasıl kullanıldığı <a href="privacy.html">Gizlilik Politikası</a> sayfasındadır.</p>
         <form id="supportForm" class="custom-form" action="https://docs.google.com/forms/d/e/1FAIpQLSe4z1TkJx_bNBdni5HZyrBEWaPV2-xcavglMQOsujcnc-uXvw/formResponse" method="POST" target="hidden_iframe">
           <label for="name">Adınız *</label>
           <input type="text" id="name" name="entry.413142590" required placeholder="Adınız Soyadınız">
@@ -223,11 +235,12 @@
         </form>
         <iframe name="hidden_iframe" style="display:none;"></iframe>
       </div>
+      <a href="tesbihat_pro.html" class="back-link">← Tesbihat Pro</a>
     `,
       en: `
       <div class="section-card">
         <h2>Send Support Request</h2>
-        <p>Fill out the form with your questions or feedback.</p>
+        <p>Fill out the form with your questions or feedback. See the <a href="privacy.html?lang=en">Privacy Policy</a> for how your information is used.</p>
         <form id="supportForm" class="custom-form" action="https://docs.google.com/forms/d/e/1FAIpQLSe4z1TkJx_bNBdni5HZyrBEWaPV2-xcavglMQOsujcnc-uXvw/formResponse" method="POST" target="hidden_iframe">
           <label for="name">Your Name *</label>
           <input type="text" id="name" name="entry.413142590" required placeholder="Your Full Name">
@@ -243,10 +256,12 @@
         </form>
         <iframe name="hidden_iframe" style="display:none;"></iframe>
       </div>
+      <a href="tesbihat_pro.html?lang=en" class="back-link">← Tesbihat Pro</a>
     `
     };
 
     function setLang(lang) {
+      document.documentElement.lang = lang;
       document.getElementById("content").innerHTML = data[lang];
 
       const heading = document.getElementById("main-title");
@@ -276,7 +291,7 @@
       }
     }
 
-    setLang("en");
+    setLang(new URLSearchParams(location.search).get("lang") === "en" ? "en" : "tr");
   </script>
 
 </body>
