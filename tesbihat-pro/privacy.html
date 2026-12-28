@@ -150,7 +150,7 @@
         <li>Üyelik yoktur; uygulama adınızı, e-postanızı ya da telefon numaranızı istemez.</li>
         <li>Kendi sunucumuz yoktur. Sayaçlarınız ve ayarlarınız telefonunuzda saklanır.</li>
         <li>Konum izni verirseniz konumunuz; hava durumu, yakındaki camiler ve il/ilçe adı için aşağıda yazılı servislere gönderilir.</li>
-        <li>Uygulamada Google AdMob reklamları gösterilir.</li>
+        <li>Uygulamada reklam gösterilir. Reklamlar Appodeal aracılığıyla Google AdMob ve başka reklam ağlarından gelir. Konum izni verdiyseniz bu servisler konumunuzu okuyabilir.</li>
         <li>Hataları bulmak ve hangi ekranların kullanıldığını ölçmek için Google Firebase kullanılır.</li>
       </ul>
     </div>
@@ -164,9 +164,10 @@
         <li><strong>Yakındaki camiler:</strong> Bu ekranı açtığınızda koordinatlarınız, 2 km çevrenizdeki camileri bulmak için OpenStreetMap verisini sunan Overpass API sunucularına gönderilir.</li>
         <li><strong>Harita:</strong> Harita görüntüleri OpenFreeMap'ten yüklenir; OpenFreeMap baktığınız bölgeyi ve IP adresinizi görür.</li>
         <li><strong>Kıble yönü:</strong> Telefonunuzda hesaplanır; bu hesap için konumunuz gönderilmez.</li>
+        <li><strong>Reklamlar:</strong> Konumunuzu reklam servislerine biz göndermeyiz. Ancak uygulamaya konum izni verdiyseniz Appodeal ve bazı reklam ağları konumunuzu kendileri okuyup reklam için kullanabilir. Bunu istemiyorsanız konum iznini kapatabilirsiniz.</li>
       </ul>
       <p>Uygulamanın eski sürümleri hava durumu için koordinatlarınızı Open-Meteo'ya gönderir ve haritayı MapTiler'dan yükler. Uygulamayı güncellediğinizde bu servisler kullanılmaz.</p>
-      <p>Konum geçmişiniz tutulmaz ve konumunuzu reklam, hata raporu ve ölçüm servislerine biz iletmeyiz. İzin vermezseniz konuma bağlı özellikler çalışmaz, diğer bölümleri kullanmaya devam edebilirsiniz.</p>
+      <p>Konum geçmişinizi biz tutmayız; konumunuzu hata raporu ve ölçüm servislerine göndermeyiz. İzin vermezseniz konuma bağlı özellikler çalışmaz, diğer bölümleri kullanmaya devam edebilirsiniz.</p>
     </div>
 
     <div class="section-card">
@@ -183,11 +184,22 @@
     </div>
 
     <div class="section-card">
-      <h2>3. Reklamlar (Google AdMob)</h2>
-      <p>Uygulamayı ücretsiz sunabilmek için Google AdMob reklamları gösteriyoruz. Google; IP adresinizi (yaklaşık konum çıkarmak için de kullanılabilir), cihaz bilgilerinizi, reklamlarla etkileşiminizi, tanılama verilerini ve Android'de reklam kimliğinizi toplayabilir. Bu verileri reklam göstermek, kişiselleştirmek, ölçmek ve sahteciliği önlemek için kullanabilir.</p>
+      <h2>3. Reklamlar (Appodeal ve Reklam Ağları)</h2>
+      <p>Uygulamayı ücretsiz sunabilmek için reklam gösteriyoruz. Reklamları <strong>Appodeal</strong> yönetir: bir reklam yeri için birden çok reklam ağından teklif alır ve kazanan ağın reklamını gösterir.</p>
+      <p>Appodeal ve reklam ağları şu verileri toplayabilir:</p>
+      <ul>
+        <li>IP adresiniz (yaklaşık konum çıkarmak için de kullanılabilir),</li>
+        <li>cihaz bilgileriniz ve cihaz tanımlayıcılarınız, Android'de reklam kimliğiniz,</li>
+        <li>uygulamayı ne zaman açtığınız ve ne kadar kullandığınız,</li>
+        <li>gördüğünüz ve dokunduğunuz reklamlar ile tanılama verileri,</li>
+        <li>uygulamaya konum izni verdiyseniz konumunuz.</li>
+      </ul>
+      <p>Bu verileri reklam göstermek, kişiselleştirmek, ölçmek ve sahteciliği önlemek için kullanabilirler.</p>
+      <p><strong>Uygulamada yer alan reklam ağları:</strong> Google AdMob, Amazon, AppLovin, BidMachine, BigoAds, Chartboost, DT Exchange, InMobi, ironSource, Meta Audience Network, Mintegral, MobileFuse, Moloco, myTarget (VK), Ogury, Pangle, PubMatic, Smaato, Start.io, TaurusX, Unity Ads, Verve, Vungle (Liftoff) ve zMaticoo. Hangilerinin reklam gösterdiği zamanla değişebilir.</p>
       <p>Uygulama iOS'ta takip izni istemez; bu nedenle iOS 14.5 ve sonrasında reklam kimliğinize (IDFA) erişilmez.</p>
       <p>Android'de reklam kimliğinizi telefonunuzun <strong>Ayarlar → Google → Reklamlar</strong> bölümünden sıfırlayabilir ya da silebilirsiniz. Menü adları telefona göre değişebilir.</p>
-      <p>Ayrıntılar: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google, iş ortağı uygulamalardaki verileri nasıl kullanır?</a></p>
+      <p>Uygulamanın Appodeal içermeyen eski sürümlerinde reklamlar yalnızca Google AdMob'dan gelir.</p>
+      <p>Ayrıntılar: <a href="https://appodeal.com/privacy-policy/" target="_blank" rel="noopener">Appodeal Gizlilik Politikası</a>, <a href="https://appodeal.com/partners-privacy-policies/" target="_blank" rel="noopener">Appodeal'in iş ortakları ve politikaları</a>, <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google, iş ortağı uygulamalardaki verileri nasıl kullanır?</a></p>
     </div>
 
     <div class="section-card">
@@ -198,7 +210,7 @@
         <li><strong>Google Analytics (kullanım ölçümü):</strong> Açılan ekranların adı, uygulamanın ne zaman ve ne kadar kullanıldığı, telefonunuzun modeli, işletim sistemi ve dili ile kuruluma verilen rastgele bir kimlik gönderilir. Google, maskelenmiş IP adresinizden yaklaşık konumunuzu (ülke ve şehir gibi) çıkarır. Kullanıcı düzeyindeki veriler en çok 14 ay saklanır; toplu istatistikler daha uzun kalabilir.</li>
       </ul>
       <p>Bu servislere adınız, e-postanız, GPS konumunuz, seçtiğiniz il, zikir sayılarınız, aradığınız kelimeler ya da yazdığınız metinler gönderilmez. Açtığınız dua ve kitap sayfalarının adı ise yukarıdaki rastgele kimlikle birlikte ölçülür; bu kimliği adınızla eşleştiremeyiz.</p>
-      <p>Google Analytics'in Android'de reklam kimliğinizi okumasını ve bu verilerin reklam kişiselleştirmede kullanılmasını kapattık. Analytics, reklam gelirini ölçebilmemiz için AdMob hesabımıza bağlıdır.</p>
+      <p>Google Analytics'in Android'de reklam kimliğinizi okumasını ve bu verilerin reklam kişiselleştirmede kullanılmasını kapattık. Reklam gelirini ölçebilmek için, gösterilen reklamın hangi ağdan geldiğini ve kazancını Analytics'e göndeririz.</p>
       <p>Uygulamanın Firebase içermeyen eski sürümlerinde bu veriler toplanmaz. Uygulamayı sildiğinizde veri gönderimi durur; yeniden kurduğunuzda yeni bir rastgele kimlik verilir.</p>
       <p>Ayrıntılar: <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase'de gizlilik ve güvenlik</a></p>
     </div>
@@ -207,6 +219,7 @@
       <h2>5. Kullandığımız Servisler</h2>
       <p>Bir servise bağlanıldığında IP adresiniz de o servise ulaşır. Servisler verileri kendi politikalarına göre işler:</p>
       <ul>
+        <li><strong>Appodeal</strong> (reklam): <a href="https://appodeal.com/privacy-policy/" target="_blank" rel="noopener">Appodeal Gizlilik Politikası</a>. Diğer reklam ağları 3. bölümde yazılıdır.</li>
         <li><strong>Google AdMob</strong> (reklam), <strong>Firebase Crashlytics</strong> (hata raporları), <strong>Google Analytics</strong> (kullanım ölçümü), <strong>Android adres servisi</strong> ve <strong>Google Formlar</strong> (destek): <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Gizlilik Politikası</a></li>
         <li><strong>Apple adres servisi</strong> (iOS): <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Gizlilik Politikası</a></li>
         <li><strong>MET Norway</strong> (hava durumu): <a href="https://api.met.no/" target="_blank" rel="noopener">api.met.no</a></li>
@@ -275,7 +288,7 @@
         <li>There are no accounts; the app does not ask for your name, email, or phone number.</li>
         <li>We do not run our own servers. Your counters and settings are stored on your phone.</li>
         <li>If you allow location access, your location is sent to the services listed below for weather, nearby mosques, and the name of your province and district.</li>
-        <li>The app shows Google AdMob ads.</li>
+        <li>The app shows ads. They come from Google AdMob and other ad networks through Appodeal. If you allowed location access, these services may read your location.</li>
         <li>Google Firebase is used to find errors and to measure which screens are used.</li>
       </ul>
     </div>
@@ -289,9 +302,10 @@
         <li><strong>Nearby mosques:</strong> When you open this screen, your coordinates are sent to Overpass API servers, which provide OpenStreetMap data, to find mosques within 2 km of you.</li>
         <li><strong>Map:</strong> Map images are loaded from OpenFreeMap, which sees the area you are viewing and your IP address.</li>
         <li><strong>Qibla direction:</strong> Calculated on your phone; your location is not sent anywhere for this calculation.</li>
+        <li><strong>Ads:</strong> We do not send your location to ad services. However, if you gave the app location permission, Appodeal and some ad networks may read your location themselves and use it for ads. If you do not want this, you can turn off the location permission.</li>
       </ul>
       <p>Older versions of the app send your coordinates to Open-Meteo for weather and load the map from MapTiler. These services are no longer used once you update the app.</p>
-      <p>We do not keep a location history, and we do not pass your location to the ad, error reporting, or measurement services. If you do not give permission, location-based features will not work, but you can keep using the rest of the app.</p>
+      <p>We do not keep a location history, and we do not send your location to the error reporting or measurement services. If you do not give permission, location-based features will not work, but you can keep using the rest of the app.</p>
     </div>
 
     <div class="section-card">
@@ -308,11 +322,22 @@
     </div>
 
     <div class="section-card">
-      <h2>3. Ads (Google AdMob)</h2>
-      <p>We show Google AdMob ads so that we can offer the app for free. Google may collect your IP address (which may also be used to estimate your approximate location), device information, your interactions with ads, diagnostic data, and, on Android, your advertising ID. It may use this data to show, personalize, and measure ads and to prevent fraud.</p>
+      <h2>3. Ads (Appodeal and Ad Networks)</h2>
+      <p>We show ads so that we can offer the app for free. Ads are managed by <strong>Appodeal</strong>, which collects bids from several ad networks for an ad space and shows the ad of the winning network.</p>
+      <p>Appodeal and the ad networks may collect:</p>
+      <ul>
+        <li>your IP address (which may also be used to estimate your approximate location),</li>
+        <li>device information and device identifiers, including your advertising ID on Android,</li>
+        <li>when you open the app and how long you use it,</li>
+        <li>the ads you see and tap, and diagnostic data,</li>
+        <li>your location, if you gave the app location permission.</li>
+      </ul>
+      <p>They may use this data to show, personalize, and measure ads and to prevent fraud.</p>
+      <p><strong>Ad networks included in the app:</strong> Google AdMob, Amazon, AppLovin, BidMachine, BigoAds, Chartboost, DT Exchange, InMobi, ironSource, Meta Audience Network, Mintegral, MobileFuse, Moloco, myTarget (VK), Ogury, Pangle, PubMatic, Smaato, Start.io, TaurusX, Unity Ads, Verve, Vungle (Liftoff), and zMaticoo. Which of them show ads may change over time.</p>
       <p>On iOS the app does not ask for tracking permission, so your advertising identifier (IDFA) is not accessed on iOS 14.5 and later.</p>
       <p>On Android you can reset or delete your advertising ID under <strong>Settings → Google → Ads</strong>. Menu names may vary by phone.</p>
-      <p>Details: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites or apps that use its services</a></p>
+      <p>In older versions of the app that do not include Appodeal, ads come only from Google AdMob.</p>
+      <p>Details: <a href="https://appodeal.com/privacy-policy/" target="_blank" rel="noopener">Appodeal Privacy Policy</a>, <a href="https://appodeal.com/partners-privacy-policies/" target="_blank" rel="noopener">Appodeal's partners and their policies</a>, <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites or apps that use its services</a></p>
     </div>
 
     <div class="section-card">
@@ -323,7 +348,7 @@
         <li><strong>Google Analytics (usage measurement):</strong> The names of the screens opened, when and how long the app is used, your phone model, operating system and language, and a random identifier assigned to the installation are sent. Google derives your approximate location (such as country and city) from your masked IP address. User-level data is kept for at most 14 months; aggregated statistics may be kept longer.</li>
       </ul>
       <p>Your name, email, GPS location, selected province, dhikr counts, search terms, and any text you write are not sent to these services. The names of the prayer and book pages you open are measured together with the random identifier above; we cannot match this identifier to your name.</p>
-      <p>We have turned off Google Analytics' access to your advertising ID on Android and the use of this data for ad personalization. Analytics is linked to our AdMob account so that we can measure ad revenue.</p>
+      <p>We have turned off Google Analytics' access to your advertising ID on Android and the use of this data for ad personalization. To measure ad revenue, we send Analytics the network each displayed ad came from and what it earned.</p>
       <p>Older versions of the app that do not include Firebase do not collect this data. Deleting the app stops the data being sent; reinstalling it assigns a new random identifier.</p>
       <p>Details: <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Privacy and Security in Firebase</a></p>
     </div>
@@ -332,6 +357,7 @@
       <h2>5. Services We Use</h2>
       <p>Whenever the app connects to a service, that service also receives your IP address. Each service processes data under its own policy:</p>
       <ul>
+        <li><strong>Appodeal</strong> (ads): <a href="https://appodeal.com/privacy-policy/" target="_blank" rel="noopener">Appodeal Privacy Policy</a>. The other ad networks are listed in section 3.</li>
         <li><strong>Google AdMob</strong> (ads), <strong>Firebase Crashlytics</strong> (error reports), <strong>Google Analytics</strong> (usage measurement), the <strong>Android address service</strong>, and <strong>Google Forms</strong> (support): <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
         <li><strong>Apple address service</strong> (iOS): <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Privacy Policy</a></li>
         <li><strong>MET Norway</strong> (weather): <a href="https://api.met.no/" target="_blank" rel="noopener">api.met.no</a></li>
