@@ -141,7 +141,7 @@
     const data = {
       tr: `
     <div class="section-card">
-      <p><strong>Son güncellenme tarihi: 26 Aralık 2026</strong></p>
+      <p><strong>Son güncellenme tarihi: 28 Aralık 2026</strong></p>
       <p>
         Bu politika, BuSa Hub Studio tarafından geliştirilen <strong>Tesbihat Pro</strong> mobil uygulamasının (iOS ve Android) ve destek sayfasının hangi verileri, ne için kullandığını ve kimlere gönderdiğini açıklar.
       </p>
@@ -151,6 +151,7 @@
         <li>Kendi sunucumuz yoktur. Sayaçlarınız ve ayarlarınız telefonunuzda saklanır.</li>
         <li>Konum izni verirseniz konumunuz; hava durumu, yakındaki camiler ve il/ilçe adı için aşağıda yazılı servislere gönderilir.</li>
         <li>Uygulamada Google AdMob reklamları gösterilir.</li>
+        <li>Hataları bulmak ve hangi ekranların kullanıldığını ölçmek için Google Firebase kullanılır.</li>
       </ul>
     </div>
 
@@ -159,12 +160,13 @@
       <p>Konumunuza yalnızca izin verirseniz ve yalnızca uygulama açıkken erişilir. Arka planda konum alınmaz. Konumunuz şunlar için kullanılır:</p>
       <ul>
         <li><strong>İl ve ilçe adı:</strong> Koordinatlarınız telefonunuzun adres servisine (iOS'ta Apple, Android'de Google) gönderilir. Namaz vakitleri bulunan ile göre gösterilir.</li>
-        <li><strong>Hava durumu:</strong> Koordinatlarınız Open-Meteo servisine gönderilir.</li>
+        <li><strong>Hava durumu:</strong> Koordinatlarınız yaklaşık 1 km'ye yuvarlanarak MET Norway (Norveç Meteoroloji Enstitüsü) servisine gönderilir.</li>
         <li><strong>Yakındaki camiler:</strong> Bu ekranı açtığınızda koordinatlarınız, 2 km çevrenizdeki camileri bulmak için OpenStreetMap verisini sunan Overpass API sunucularına gönderilir.</li>
-        <li><strong>Harita:</strong> Harita görüntüleri MapTiler'dan yüklenir; MapTiler baktığınız bölgeyi ve IP adresinizi görür.</li>
+        <li><strong>Harita:</strong> Harita görüntüleri OpenFreeMap'ten yüklenir; OpenFreeMap baktığınız bölgeyi ve IP adresinizi görür.</li>
         <li><strong>Kıble yönü:</strong> Telefonunuzda hesaplanır; bu hesap için konumunuz gönderilmez.</li>
       </ul>
-      <p>Konum geçmişiniz tutulmaz ve konumunuzu reklam servisine biz iletmeyiz. İzin vermezseniz konuma bağlı özellikler çalışmaz, diğer bölümleri kullanmaya devam edebilirsiniz.</p>
+      <p>Uygulamanın eski sürümleri hava durumu için koordinatlarınızı Open-Meteo'ya gönderir ve haritayı MapTiler'dan yükler. Uygulamayı güncellediğinizde bu servisler kullanılmaz.</p>
+      <p>Konum geçmişiniz tutulmaz ve konumunuzu reklam, hata raporu ve ölçüm servislerine biz iletmeyiz. İzin vermezseniz konuma bağlı özellikler çalışmaz, diğer bölümleri kullanmaya devam edebilirsiniz.</p>
     </div>
 
     <div class="section-card">
@@ -173,8 +175,10 @@
         <li><strong>Bildirim:</strong> Namaz vakti, günün ayeti ve dini gün hatırlatmaları için. Bildirimler telefonunuzda planlanır, sunucudan gönderilmez.</li>
         <li><strong>Alarmlar ve hatırlatıcılar (Android):</strong> Vakit bildirimlerinin tam saatinde gelmesi için.</li>
         <li><strong>Açılışta çalışma (Android):</strong> Telefon yeniden başlayınca bildirimleri yeniden kurmak için.</li>
+        <li><strong>Fotoğraflara ekleme:</strong> Hazırladığınız tebrik kartını kaydetmek istediğinizde. Fotoğraflarınız okunmaz. Android 10 ve sonrasında bu izin istenmez.</li>
+        <li><strong>Arka planda ses çalma:</strong> Başlattığınız Kur'an radyosunun ekran kapalıyken de çalması için.</li>
         <li><strong>Titreşim:</strong> Tesbih, zikirmatik ve kıble ekranları için.</li>
-        <li><strong>İnternet:</strong> Hava durumu, harita, cami arama, reklamlar, uygulamada bulunmayan günlerin namaz vakitleri ve yeni sürüm denetimi için.</li>
+        <li><strong>İnternet:</strong> Hava durumu, harita, cami arama, Kur'an radyosu, reklamlar, hata raporları ve kullanım ölçümü, uygulamada bulunmayan günlerin namaz vakitleri ve yeni sürüm denetimi için.</li>
       </ul>
     </div>
 
@@ -187,13 +191,28 @@
     </div>
 
     <div class="section-card">
-      <h2>4. Kullandığımız Servisler</h2>
+      <h2>4. Hata Raporları ve Kullanım Ölçümü (Google Firebase)</h2>
+      <p>Uygulamadaki hataları bulup düzeltmek ve hangi bölümlerin kullanıldığını görmek için Google'ın iki Firebase servisini kullanırız:</p>
+      <ul>
+        <li><strong>Firebase Crashlytics (hata raporları):</strong> Bir hata olduğunda hatanın teknik kaydı, telefonunuzun modeli, işletim sistemi ve uygulama sürümü ile uygulamanın kurulumuna verilen rastgele bir kimlik gönderilir. Hatadan önce açılan ekranlar da rapora eklenebilir. Google bu kayıtları 90 gün sakladıktan sonra silmeye başlar.</li>
+        <li><strong>Google Analytics (kullanım ölçümü):</strong> Açılan ekranların adı, uygulamanın ne zaman ve ne kadar kullanıldığı, telefonunuzun modeli, işletim sistemi ve dili ile kuruluma verilen rastgele bir kimlik gönderilir. Google, maskelenmiş IP adresinizden yaklaşık konumunuzu (ülke ve şehir gibi) çıkarır. Kullanıcı düzeyindeki veriler en çok 14 ay saklanır; toplu istatistikler daha uzun kalabilir.</li>
+      </ul>
+      <p>Bu servislere adınız, e-postanız, GPS konumunuz, seçtiğiniz il, zikir sayılarınız, aradığınız kelimeler ya da yazdığınız metinler gönderilmez. Açtığınız dua ve kitap sayfalarının adı ise yukarıdaki rastgele kimlikle birlikte ölçülür; bu kimliği adınızla eşleştiremeyiz.</p>
+      <p>Google Analytics'in Android'de reklam kimliğinizi okumasını ve bu verilerin reklam kişiselleştirmede kullanılmasını kapattık. Analytics, reklam gelirini ölçebilmemiz için AdMob hesabımıza bağlıdır.</p>
+      <p>Uygulamanın Firebase içermeyen eski sürümlerinde bu veriler toplanmaz. Uygulamayı sildiğinizde veri gönderimi durur; yeniden kurduğunuzda yeni bir rastgele kimlik verilir.</p>
+      <p>Ayrıntılar: <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase'de gizlilik ve güvenlik</a></p>
+    </div>
+
+    <div class="section-card">
+      <h2>5. Kullandığımız Servisler</h2>
       <p>Bir servise bağlanıldığında IP adresiniz de o servise ulaşır. Servisler verileri kendi politikalarına göre işler:</p>
       <ul>
-        <li><strong>Google AdMob</strong> (reklam), <strong>Android adres servisi</strong> ve <strong>Google Formlar</strong> (destek): <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Gizlilik Politikası</a></li>
+        <li><strong>Google AdMob</strong> (reklam), <strong>Firebase Crashlytics</strong> (hata raporları), <strong>Google Analytics</strong> (kullanım ölçümü), <strong>Android adres servisi</strong> ve <strong>Google Formlar</strong> (destek): <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Gizlilik Politikası</a></li>
         <li><strong>Apple adres servisi</strong> (iOS): <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Gizlilik Politikası</a></li>
-        <li><strong>Open-Meteo</strong> (hava durumu): <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">Koşullar ve gizlilik</a></li>
-        <li><strong>MapTiler</strong> (harita): <a href="https://www.maptiler.com/privacy-policy/" target="_blank" rel="noopener">Gizlilik politikası</a></li>
+        <li><strong>MET Norway</strong> (hava durumu): <a href="https://api.met.no/" target="_blank" rel="noopener">api.met.no</a></li>
+        <li><strong>OpenFreeMap</strong> (harita): <a href="https://openfreemap.org/" target="_blank" rel="noopener">openfreemap.org</a></li>
+        <li><strong>mp3quran.net</strong> (Kur'an radyosu): Radyoyu başlattığınızda ses bu siteden çalınır.</li>
+        <li><strong>Open-Meteo</strong> (<a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">koşullar ve gizlilik</a>) ve <strong>MapTiler</strong> (<a href="https://www.maptiler.com/privacy-policy/" target="_blank" rel="noopener">gizlilik politikası</a>): Yalnızca uygulamanın eski sürümlerinde, hava durumu ve harita için.</li>
         <li><strong>Overpass API</strong> (cami arama): overpass-api.de ve kumi.systems sunucuları</li>
         <li><strong>Aladhan</strong> (uygulamada bulunmayan günlerin namaz vakitleri): Konumunuz değil, yalnızca ilinizin sabit koordinatları gönderilir.</li>
         <li><strong>App Store ve Google Play</strong>: Yeni sürüm olup olmadığına bakmak için.</li>
@@ -202,18 +221,18 @@
     </div>
 
     <div class="section-card">
-      <h2>5. Telefonunuzda Saklanan Veriler</h2>
-      <p>Tesbih ve zikirmatik sayıları, Kur'an'da kaldığınız yer, seçtiğiniz il, bildirim ve görünüm ayarlarınız ile indirilen namaz vakitleri telefonunuzda saklanır. Bu verilere biz erişemeyiz.</p>
+      <h2>6. Telefonunuzda Saklanan Veriler</h2>
+      <p>Tesbih ve zikirmatik sayıları, Kur'an'da kaldığınız yer, seçtiğiniz ya da son bulunan il, bildirim ve görünüm ayarlarınız ile indirilen namaz vakitleri ve hava tahmini telefonunuzda saklanır. Bu verilere biz erişemeyiz.</p>
       <p>Uygulamayı sildiğinizde bu veriler telefonunuzdan silinir. Telefonunuzun iCloud ya da Google yedeklemesi açıksa bir kopyası kendi yedeğinizde kalabilir.</p>
     </div>
 
     <div class="section-card">
-      <h2>6. Destek Formu</h2>
+      <h2>7. Destek Formu</h2>
       <p>Destek sayfasındaki formu doldurursanız yazdığınız ad, e-posta adresi ve mesaj Google Formlar üzerinden bize ulaşır. Bu bilgileri yalnızca talebinizi yanıtlamak için kullanırız. Silinmesini aynı formdan isteyebilirsiniz.</p>
     </div>
 
     <div class="section-card">
-      <h2>7. Haklarınız ve Seçimleriniz</h2>
+      <h2>8. Haklarınız ve Seçimleriniz</h2>
       <ul>
         <li>Konum ve bildirim izinlerini telefonunuzun ayarlarından istediğiniz zaman kapatabilirsiniz.</li>
         <li>6698 sayılı KVKK'nın 11. maddesi uyarınca verilerinizin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltilmesini ya da silinmesini isteme ve işlenmesine itiraz etme haklarına sahipsiniz. Yaşadığınız ülkenin yasaları size başka haklar da tanıyabilir.</li>
@@ -222,21 +241,21 @@
     </div>
 
     <div class="section-card">
-      <h2>8. Çocukların Gizliliği</h2>
+      <h2>9. Çocukların Gizliliği</h2>
       <p>
         Uygulama genel izleyici kitlesine yöneliktir; 13 yaşın altındaki çocuklardan bilerek kişisel bilgi toplamayız. Çocuğunuzun destek formundan bize bilgi gönderdiğini düşünüyorsanız bize yazın, bu bilgileri silelim.
       </p>
     </div>
 
     <div class="section-card">
-      <h2>9. Bu Politikadaki Değişiklikler</h2>
+      <h2>10. Bu Politikadaki Değişiklikler</h2>
       <p>
         Bu politikayı uygulama değiştikçe güncelleyebiliriz. Yeni metin bu sayfada yayımlanır ve en üstteki tarih değişir.
       </p>
     </div>
 
     <div class="section-card">
-      <h2>10. İletişim</h2>
+      <h2>11. İletişim</h2>
       <p>
         BuSa Hub Studio<br>
         Sorularınız ve talepleriniz için: <a href="support.html">Uygulama Desteği</a>
@@ -247,7 +266,7 @@
   `,
       en: `
     <div class="section-card">
-      <p><strong>Last Updated: December 26, 2026</strong></p>
+      <p><strong>Last Updated: December 28, 2026</strong></p>
       <p>
         This policy explains which data the <strong>Tesbihat Pro</strong> mobile app (iOS and Android), developed by BuSa Hub Studio, and its support page use, why they use it, and who receives it.
       </p>
@@ -257,6 +276,7 @@
         <li>We do not run our own servers. Your counters and settings are stored on your phone.</li>
         <li>If you allow location access, your location is sent to the services listed below for weather, nearby mosques, and the name of your province and district.</li>
         <li>The app shows Google AdMob ads.</li>
+        <li>Google Firebase is used to find errors and to measure which screens are used.</li>
       </ul>
     </div>
 
@@ -265,12 +285,13 @@
       <p>Your location is accessed only if you give permission and only while the app is open. It is never accessed in the background. It is used for:</p>
       <ul>
         <li><strong>Province and district name:</strong> Your coordinates are sent to your phone's address service (Apple on iOS, Google on Android). Prayer times are shown for the province found.</li>
-        <li><strong>Weather:</strong> Your coordinates are sent to Open-Meteo.</li>
+        <li><strong>Weather:</strong> Your coordinates are rounded to about 1 km and sent to MET Norway (the Norwegian Meteorological Institute).</li>
         <li><strong>Nearby mosques:</strong> When you open this screen, your coordinates are sent to Overpass API servers, which provide OpenStreetMap data, to find mosques within 2 km of you.</li>
-        <li><strong>Map:</strong> Map images are loaded from MapTiler, which sees the area you are viewing and your IP address.</li>
+        <li><strong>Map:</strong> Map images are loaded from OpenFreeMap, which sees the area you are viewing and your IP address.</li>
         <li><strong>Qibla direction:</strong> Calculated on your phone; your location is not sent anywhere for this calculation.</li>
       </ul>
-      <p>We do not keep a location history, and we do not pass your location to the ad service. If you do not give permission, location-based features will not work, but you can keep using the rest of the app.</p>
+      <p>Older versions of the app send your coordinates to Open-Meteo for weather and load the map from MapTiler. These services are no longer used once you update the app.</p>
+      <p>We do not keep a location history, and we do not pass your location to the ad, error reporting, or measurement services. If you do not give permission, location-based features will not work, but you can keep using the rest of the app.</p>
     </div>
 
     <div class="section-card">
@@ -279,8 +300,10 @@
         <li><strong>Notifications:</strong> For prayer time, verse of the day, and religious day reminders. Notifications are scheduled on your phone, not sent from a server.</li>
         <li><strong>Alarms and reminders (Android):</strong> So that prayer time notifications arrive exactly on time.</li>
         <li><strong>Run at startup (Android):</strong> To reschedule notifications after your phone restarts.</li>
+        <li><strong>Adding to photos:</strong> When you choose to save a greeting card you made. Your photos are not read. Android 10 and later do not ask for this permission.</li>
+        <li><strong>Background audio:</strong> So that the Quran radio you started keeps playing while the screen is off.</li>
         <li><strong>Vibration:</strong> For the tasbih, dhikr counter, and qibla screens.</li>
-        <li><strong>Internet:</strong> For weather, maps, mosque search, ads, prayer times for days not included in the app, and checking for new versions.</li>
+        <li><strong>Internet:</strong> For weather, maps, mosque search, the Quran radio, ads, error reports and usage measurement, prayer times for days not included in the app, and checking for new versions.</li>
       </ul>
     </div>
 
@@ -293,13 +316,28 @@
     </div>
 
     <div class="section-card">
-      <h2>4. Services We Use</h2>
+      <h2>4. Error Reports and Usage Measurement (Google Firebase)</h2>
+      <p>We use two of Google's Firebase services to find and fix errors in the app and to see which sections are used:</p>
+      <ul>
+        <li><strong>Firebase Crashlytics (error reports):</strong> When an error occurs, a technical record of the error, your phone model, operating system and app version, and a random identifier assigned to the app installation are sent. The screens opened before the error may also be included. Google keeps these records for 90 days before it starts deleting them.</li>
+        <li><strong>Google Analytics (usage measurement):</strong> The names of the screens opened, when and how long the app is used, your phone model, operating system and language, and a random identifier assigned to the installation are sent. Google derives your approximate location (such as country and city) from your masked IP address. User-level data is kept for at most 14 months; aggregated statistics may be kept longer.</li>
+      </ul>
+      <p>Your name, email, GPS location, selected province, dhikr counts, search terms, and any text you write are not sent to these services. The names of the prayer and book pages you open are measured together with the random identifier above; we cannot match this identifier to your name.</p>
+      <p>We have turned off Google Analytics' access to your advertising ID on Android and the use of this data for ad personalization. Analytics is linked to our AdMob account so that we can measure ad revenue.</p>
+      <p>Older versions of the app that do not include Firebase do not collect this data. Deleting the app stops the data being sent; reinstalling it assigns a new random identifier.</p>
+      <p>Details: <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Privacy and Security in Firebase</a></p>
+    </div>
+
+    <div class="section-card">
+      <h2>5. Services We Use</h2>
       <p>Whenever the app connects to a service, that service also receives your IP address. Each service processes data under its own policy:</p>
       <ul>
-        <li><strong>Google AdMob</strong> (ads), the <strong>Android address service</strong>, and <strong>Google Forms</strong> (support): <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
+        <li><strong>Google AdMob</strong> (ads), <strong>Firebase Crashlytics</strong> (error reports), <strong>Google Analytics</strong> (usage measurement), the <strong>Android address service</strong>, and <strong>Google Forms</strong> (support): <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
         <li><strong>Apple address service</strong> (iOS): <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Privacy Policy</a></li>
-        <li><strong>Open-Meteo</strong> (weather): <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">Terms and privacy</a></li>
-        <li><strong>MapTiler</strong> (map): <a href="https://www.maptiler.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></li>
+        <li><strong>MET Norway</strong> (weather): <a href="https://api.met.no/" target="_blank" rel="noopener">api.met.no</a></li>
+        <li><strong>OpenFreeMap</strong> (map): <a href="https://openfreemap.org/" target="_blank" rel="noopener">openfreemap.org</a></li>
+        <li><strong>mp3quran.net</strong> (Quran radio): When you start the radio, audio is streamed from this site.</li>
+        <li><strong>Open-Meteo</strong> (<a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">terms and privacy</a>) and <strong>MapTiler</strong> (<a href="https://www.maptiler.com/privacy-policy/" target="_blank" rel="noopener">privacy policy</a>): Only in older versions of the app, for weather and maps.</li>
         <li><strong>Overpass API</strong> (mosque search): servers at overpass-api.de and kumi.systems</li>
         <li><strong>Aladhan</strong> (prayer times for days not included in the app): Only the fixed coordinates of your province are sent, not your location.</li>
         <li><strong>App Store and Google Play</strong>: To check whether a new version is available.</li>
@@ -308,18 +346,18 @@
     </div>
 
     <div class="section-card">
-      <h2>5. Data Stored on Your Phone</h2>
-      <p>Your tasbih and dhikr counts, your last position in the Quran, the province you selected, your notification and display settings, and downloaded prayer times are stored on your phone. We cannot access this data.</p>
+      <h2>6. Data Stored on Your Phone</h2>
+      <p>Your tasbih and dhikr counts, your last position in the Quran, the province you selected or that was last found, your notification and display settings, and downloaded prayer times and weather forecasts are stored on your phone. We cannot access this data.</p>
       <p>Deleting the app deletes this data from your phone. If iCloud or Google backup is turned on, a copy may remain in your own backup.</p>
     </div>
 
     <div class="section-card">
-      <h2>6. Support Form</h2>
+      <h2>7. Support Form</h2>
       <p>If you fill out the form on the support page, the name, email address, and message you enter reach us through Google Forms. We use this information only to respond to your request. You can ask us to delete it using the same form.</p>
     </div>
 
     <div class="section-card">
-      <h2>7. Your Rights and Choices</h2>
+      <h2>8. Your Rights and Choices</h2>
       <ul>
         <li>You can turn off location and notification permissions in your phone's settings at any time.</li>
         <li>Under Article 11 of the Turkish Personal Data Protection Law (KVKK, No. 6698), you have the right to learn whether your data is processed, request information, request its correction or deletion, and object to its processing. The laws of your country may give you additional rights.</li>
@@ -328,21 +366,21 @@
     </div>
 
     <div class="section-card">
-      <h2>8. Children's Privacy</h2>
+      <h2>9. Children's Privacy</h2>
       <p>
         The app is intended for a general audience; we do not knowingly collect personal information from children under 13. If you believe your child has sent us information through the support form, write to us and we will delete it.
       </p>
     </div>
 
     <div class="section-card">
-      <h2>9. Changes to This Policy</h2>
+      <h2>10. Changes to This Policy</h2>
       <p>
         We may update this policy as the app changes. The new text is published on this page and the date at the top is updated.
       </p>
     </div>
 
     <div class="section-card">
-      <h2>10. Contact</h2>
+      <h2>11. Contact</h2>
       <p>
         BuSa Hub Studio<br>
         For questions and requests: <a href="support.html?lang=en">App Support</a>
