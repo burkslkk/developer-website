@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>FluxCell - BuSa Hub Studio</title>
+    <title>FluxCell - BS Dev Games</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
         content="FluxCell - Sayıların ve Stratejinin Neon Işıltısı! Zekanızı zorlayacak mekanikler ve stratejik derinlik.">
@@ -313,9 +313,9 @@
 
         <footer>
             <a href="privacy.html">Gizlilik Politikası</a>
-            <a href="support.html">Destek</a>
+            <a href="support.html?lang=tr">Destek</a>
             <br><br>
-            © 2025 BuSa Hub Studio
+            © 2025 BS Dev Games
         </footer>
     `,
             en: `
@@ -397,14 +397,15 @@
 
         <footer>
             <a href="privacy.html">Privacy Policy</a>
-            <a href="support.html">Support</a>
+            <a href="support.html?lang=en">Support</a>
             <br><br>
-            © 2025 BuSa Hub Studio
+            © 2025 BS Dev Games
         </footer>
     `
         };
 
         function setLang(lang) {
+            document.documentElement.lang = lang;
             document.getElementById("content").innerHTML = data[lang];
 
             document.querySelectorAll('.lang button').forEach(btn => {
@@ -415,8 +416,9 @@
             });
         }
 
-        // Set default based on browser or just default to TR since input was TR
-        setLang("en");
+        // Dil: önce adresteki ?lang=, yoksa tarayıcının dili
+        const wanted = new URLSearchParams(location.search).get("lang") || navigator.language;
+        setLang(wanted.toLowerCase().startsWith("tr") ? "tr" : "en");
     </script>
 
 </body>

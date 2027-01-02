@@ -423,7 +423,7 @@
 
     <main class="cards">
       <section class="card fluxcell" id="fluxcell">
-        <a class="art" href="fluxcell/fluxcell.html" tabindex="-1" aria-hidden="true">
+        <a class="art" href="fluxcell/fluxcell.html?lang=en" data-lang-link tabindex="-1" aria-hidden="true">
           <span class="tiles">
             <img src="assets/home/lav.webp" alt="" width="404" height="394">
             <img src="assets/home/tas.webp" alt="" width="392" height="397">
@@ -435,7 +435,7 @@
           <div>
             <h2>FluxCell</h2>
             <p data-t="fluxcell">Merge cells of the same value and beat 125+ levels.</p>
-            <a class="more" href="fluxcell/fluxcell.html" data-t="fluxcellMore">See the game</a>
+            <a class="more" href="fluxcell/fluxcell.html?lang=en" data-lang-link data-t="fluxcellMore">See the game</a>
           </div>
           <div class="stores">
             <a href="https://apps.apple.com/tr/app/fluxcell/id6757134440?l=tr" target="_blank" rel="noopener"><img src="assets/fluxcell/appstore.svg" alt="FluxCell – App Store" width="144" height="48"></a>
@@ -468,7 +468,7 @@
     <span>© 2025–2027 BS Dev Games</span>
     <div>
       <span><b>FluxCell</b>
-        <a href="fluxcell/support.html" data-t="support">Support</a>
+        <a href="fluxcell/support.html?lang=en" data-lang-link data-t="support">Support</a>
         <a href="fluxcell/privacy.html" data-t="privacy">Privacy policy</a></span>
       <span><b>Tesbihat Pro</b>
         <a href="tesbihat-pro/support.html?lang=en" data-lang-link data-t="support">Support</a>
@@ -507,9 +507,9 @@
       document.querySelectorAll("[data-t]").forEach(el => {
         el.textContent = texts[lang][el.dataset.t];
       });
-      // Tesbihat Pro sayfaları dili adresten okur
+      // Uygulama sayfaları dili adresten okur
       document.querySelectorAll("[data-lang-link]").forEach(a => {
-        a.href = a.getAttribute("href").split("?")[0] + (lang === "en" ? "?lang=en" : "");
+        a.href = a.getAttribute("href").split("?")[0] + "?lang=" + lang;
       });
       document.querySelectorAll(".lang button").forEach(btn => {
         btn.setAttribute("aria-pressed", btn.dataset.lang === lang);
