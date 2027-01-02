@@ -132,13 +132,13 @@
     const data = {
       tr: `
     <div class="section-card">
-      <p><strong>Son Güncelleme: Ocak 2026</strong></p>
+      <p><strong>Son Güncelleme: 2 Ocak 2027</strong></p>
     </div>
 
     <div class="section-card">
       <h2>1. GİRİŞ</h2>
       <p>
-        BuSa Hub Studio ("Şirket", "biz", "bize" veya "bizim"), FluxCell mobil uygulamasını ("Uygulama" veya "Hizmet") işletmektedir. Bu Gizlilik Politikası, Uygulamamızı kullandığınızda bilgilerinizin nasıl toplandığını, kullanıldığını, ifşa edildiğini ve korunduğunu açıklar.
+        BS Dev Games ("Şirket", "biz", "bize" veya "bizim"), FluxCell mobil uygulamasını ("Uygulama" veya "Hizmet") işletmektedir. Bu Gizlilik Politikası, Uygulamamızı kullandığınızda bilgilerinizin nasıl toplandığını, kullanıldığını, ifşa edildiğini ve korunduğunu açıklar.
       </p>
       <p>
         Uygulamayı indirerek, yükleyerek veya kullanarak, bilgilerin bu politikaya uygun olarak toplanmasını ve kullanılmasını kabul etmiş olursunuz.
@@ -253,7 +253,7 @@
     <div class="section-card">
       <h2>11. İLETİŞİM</h2>
       <p>Bu Gizlilik Politikası veya gizlilik uygulamalarımız hakkında sorularınız varsa, lütfen bizimle iletişime geçin:</p>
-      <p><strong>BuSa Hub Studio</strong></p>
+      <p><strong>BS Dev Games</strong></p>
       <ul>
         <li>E-posta: support@busahub.com</li>
         <li>Web Sitesi: <a href="https://www.busahub.com/fluxcell/support.html" style="color: #00ffff;">https://www.busahub.com/fluxcell/support.html</a></li>
@@ -262,13 +262,13 @@
   `,
       en: `
     <div class="section-card">
-      <p><strong>Last Updated: January 2026</strong></p>
+      <p><strong>Last Updated: January 2, 2027</strong></p>
     </div>
 
     <div class="section-card">
       <h2>1. INTRODUCTION</h2>
       <p>
-        BuSa Hub Studio ("Company", "we", "us", or "our") operates the FluxCell mobile application ("App" or "Service"). This Privacy Policy explains how your information is collected, used, disclosed, and protected when you use our App.
+        BS Dev Games ("Company", "we", "us", or "our") operates the FluxCell mobile application ("App" or "Service"). This Privacy Policy explains how your information is collected, used, disclosed, and protected when you use our App.
       </p>
       <p>
         By downloading, installing, or using the App, you agree to the collection and use of information in accordance with this policy.
@@ -383,7 +383,7 @@
     <div class="section-card">
       <h2>11. CONTACT</h2>
       <p>If you have any questions about this Privacy Policy or our privacy practices, please contact us:</p>
-      <p><strong>BuSa Hub Studio</strong></p>
+      <p><strong>BS Dev Games</strong></p>
       <ul>
         <li>Email: support@busahub.com</li>
         <li>Website: <a href="https://www.busahub.com/fluxcell/support.html" style="color: #00ffff;">https://www.busahub.com/fluxcell/support.html</a></li>
@@ -393,6 +393,7 @@
     };
 
     function setLang(lang) {
+      document.documentElement.lang = lang;
       document.getElementById("content").innerHTML = data[lang];
 
       // Update h1 heading based on language
@@ -412,11 +413,11 @@
       });
     }
 
-    // Set default based on browser or just default to TR since input was TR
-    setLang("en");
+    // Dil: önce adresteki ?lang=, yoksa tarayıcının dili
+    const wanted = new URLSearchParams(location.search).get("lang") || navigator.language;
+    setLang(wanted.toLowerCase().startsWith("tr") ? "tr" : "en");
   </script>
 
 </body>
 
 </html>
-```
