@@ -3,263 +3,526 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>BuSaHub Studio</title>
+  <title>BS Dev Games</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BS Dev Games is an independent studio making mobile apps and games for iOS and Android: FluxCell and Tesbihat Pro.">
+  <meta name="theme-color" content="#3a0508">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
+    * {
+      box-sizing: border-box;
+      min-width: 0;
+    }
+
     body {
       margin: 0;
-      font-family: "Times New Roman", Times, serif;
-      background: #000000;
-      color: #ffffff;
+      font: 17px/1.6 Figtree, system-ui, -apple-system, sans-serif;
+      color: #f5f1ee;
+      background: #0b0909 radial-gradient(70% 560px at 50% 0, #4a0508, #0b0909) no-repeat;
     }
 
-    .container {
-      max-width: 900px;
-      margin: auto;
-      padding: 30px 20px;
+    h1, h2, p {
+      margin: 0;
     }
 
-    .main-title {
-      font-family: 'Dancing Script', cursive;
-      font-size: 64px;
-      font-weight: 700;
-      text-align: center;
-      margin: 10px 0 5px 0;
-      color: #ff0000;
+    img {
+      display: block;
     }
 
-    .title-underline {
-      width: 400px;
-      height: 50px;
-      margin: -5px auto 10px auto;
-      opacity: 0;
-      animation: fadeIn 1s ease-out 0.5s forwards;
+    a {
+      color: inherit;
     }
 
-    .title-underline svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(-10px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .top {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-    }
-
-    .lang button {
-      background: none;
-      border: 1px solid #444;
-      color: #fff;
-      padding: 6px 12px;
-      margin-left: 8px;
-      cursor: pointer;
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #ff6b6b;
+      outline-offset: 3px;
       border-radius: 6px;
     }
 
-    .lang button.active {
-      background: #4da3ff;
-      border-color: #4da3ff;
-      font-weight: bold;
-    }
-
-    h1 {
-      font-size: 42px;
-      margin-top: 40px;
-      color: #ffffff;
-    }
-
-    p {
-      line-height: 1.6;
-      color: #ffffff;
-    }
-
-    .section {
-      margin-top: 50px;
-    }
-
-    /* Black background content area */
-    #content {
-      background: #000000;
-      padding: 40px;
-      border-radius: 20px;
-      margin-top: 40px;
-      border: 1px solid #333;
-    }
-
-    #content h2 {
-      color: #ffffff;
-    }
-
-    /* App Section */
-    .app-section {
+    /* İlk ekran: logo ve iki kart, kaydırmadan birlikte görünür */
+    .screen {
+      min-height: 100vh;
+      min-height: 100svh;
       display: flex;
       flex-direction: column;
+      padding: 38px 64px 32px;
+    }
+
+    .menu {
+      position: absolute;
+      top: 22px;
+      right: 64px;
+      display: flex;
       align-items: center;
-      gap: 15px;
-      margin: 30px 0 50px 0;
+      gap: 32px;
+      font-size: 16px;
+      font-weight: 600;
     }
 
-    .app-icon-button {
+    .menu a {
+      text-decoration: none;
+    }
+
+    .menu a:hover,
+    footer a:hover {
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+
+    .lang {
+      display: flex;
+      border: 1.5px solid currentColor;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .lang button {
+      font: 700 14px/1.6 Figtree, system-ui, sans-serif;
+      color: inherit;
       background: none;
-      border: none;
+      border: 0;
+      padding: 6px 14px;
       cursor: pointer;
-      padding: 0;
-      transition: transform 0.3s ease;
     }
 
-    .app-icon-button:hover {
-      transform: scale(1.05);
+    .lang button[aria-pressed="true"] {
+      background: #f5f1ee;
+      color: #0b0909;
     }
 
-    .app-icon-button:active {
-      transform: scale(0.98);
-    }
-
-    .app-main-icon {
-      width: 120px;
-      height: 120px;
-      border-radius: 20%;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-      object-fit: cover;
-      display: block;
-      border: 1px solid #ffffff;
-    }
-
-    .app-name {
-      font-size: 24px;
-      font-weight: bold;
-      color: #ffffff;
+    .logo {
+      font: 700 104px/1 'Dancing Script', cursive;
+      color: #ff2a2a;
       text-align: center;
+      white-space: nowrap;
     }
 
+    .tagline {
+      font-size: 23px;
+      font-weight: 600;
+      line-height: 1.3;
+      text-align: center;
+      margin: 10px 0 28px;
+    }
 
+    .cards {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      width: 100%;
+      max-width: 1312px;
+      margin: 0 auto;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      border-radius: 34px;
+      overflow: hidden;
+    }
+
+    .art {
+      flex: 1;
+      position: relative;
+      display: block;
+      min-height: 230px;
+      overflow: hidden;
+    }
+
+    .info {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: end;
+      padding: 22px 36px 28px;
+    }
+
+    .info h2 {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .info p {
+      max-width: 32ch;
+      line-height: 1.45;
+      margin: 4px 0 10px;
+    }
+
+    .more {
+      font-weight: 700;
+      white-space: nowrap;
+      text-underline-offset: 5px;
+      text-decoration-thickness: 2px;
+    }
+
+    .stores {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .stores img {
+      height: 48px;
+      width: auto;
+    }
+
+    .fluxcell .art {
+      background: #10154d;
+    }
+
+    .fluxcell .info {
+      background: #080b33;
+    }
+
+    .tiles {
+      position: absolute;
+      top: max(30px, 50% - 220px);
+      left: 50%;
+      width: 440px;
+      margin-left: -220px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      transform: rotate(-7deg);
+    }
+
+    .tiles img {
+      width: 100%;
+      height: auto;
+    }
+
+    .tesbihat .art {
+      background: #e9e0cf;
+    }
+
+    .tesbihat .info {
+      background: #f6f0e4;
+      color: #10291d;
+    }
+
+    .phone {
+      position: absolute;
+      left: 50%;
+      width: 250px;
+      height: auto;
+      filter: drop-shadow(0 16px 24px #0005);
+    }
+
+    .phone.back {
+      top: max(62px, 50% - 229px);
+      margin-left: -232px;
+    }
+
+    .phone.front {
+      top: max(30px, 50% - 261px);
+      margin-left: -12px;
+    }
 
     footer {
-      margin-top: 80px;
-      border-top: 1px solid #333;
-      padding-top: 20px;
-      font-size: 14px;
-      color: #888;
-      text-align: center;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px 40px;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 26px 64px 36px;
+      font-size: 15px;
+      color: #c3b8b2;
+    }
+
+    footer div {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 40px;
+    }
+
+    footer b {
+      color: #f5f1ee;
     }
 
     footer a {
-      color: #888;
+      display: inline-block;
+      padding: 4px 0;
+      margin-left: 12px;
       text-decoration: none;
-      margin-right: 15px;
+    }
+
+    @media (max-width: 1100px) {
+      .screen {
+        padding: 74px 32px 28px;
+      }
+
+      .menu {
+        right: 32px;
+      }
+
+      .logo {
+        font-size: 88px;
+      }
+
+      .cards {
+        gap: 20px;
+      }
+
+      .info {
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: 14px;
+        padding: 20px 26px 26px;
+      }
+
+      .info p {
+        min-height: 2.9em;
+      }
+
+      .tiles {
+        top: max(30px, 50% - 180px);
+        width: 360px;
+        margin-left: -180px;
+      }
+
+      .phone {
+        width: 210px;
+      }
+
+      .phone.back {
+        top: max(62px, 50% - 187px);
+        margin-left: -190px;
+      }
+
+      .phone.front {
+        top: max(30px, 50% - 219px);
+        margin-left: -20px;
+      }
+
+      footer {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .screen {
+        padding: 52px 14px 14px;
+      }
+
+      .menu {
+        top: 10px;
+        right: 14px;
+      }
+
+      .menu a {
+        display: none;
+      }
+
+      .lang button {
+        font-size: 13px;
+        padding: 6px 13px;
+      }
+
+      .logo {
+        font-size: min(60px, 15.4vw);
+      }
+
+      .tagline {
+        font-size: 16px;
+        margin: 4px 0 14px;
+      }
+
+      .cards {
+        gap: 10px;
+      }
+
+      .card {
+        border-radius: 22px;
+      }
+
+      .art {
+        min-height: 130px;
+      }
+
+      .info {
+        padding: 14px 14px 16px;
+        gap: 8px;
+      }
+
+      .info h2 {
+        font-size: min(23px, 5.9vw);
+      }
+
+      .info p {
+        font-size: 14px;
+        line-height: 1.35;
+        min-height: 5.4em;
+        margin: 6px 0;
+      }
+
+      .more {
+        font-size: min(14px, 4vw);
+      }
+
+      .stores {
+        gap: 7px;
+      }
+
+      .stores img {
+        height: min(36px, 10vw);
+      }
+
+      .tiles {
+        top: max(14px, 50% - 98px);
+        width: 196px;
+        margin-left: -98px;
+        gap: 8px;
+      }
+
+      .phone.back {
+        display: none;
+      }
+
+      .phone.front {
+        top: max(18px, 50% - 138px);
+        width: 132px;
+        margin-left: -66px;
+      }
+
+      footer {
+        flex-direction: column-reverse;
+        padding: 18px 20px 30px;
+      }
+
+      footer div {
+        flex-direction: column;
+        gap: 8px;
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <div class="container">
-    <h1 class="main-title">BuSa Hub Studios</h1>
+  <div class="screen">
+    <h1 class="logo">BS Dev Games</h1>
+    <p class="tagline" data-t="tagline">Mobile app and game development</p>
 
-    <div class="top">
+    <nav class="menu">
+      <a href="#fluxcell" data-t="games">Games</a>
+      <a href="#tesbihat-pro" data-t="apps">Apps</a>
+      <a href="#support" data-t="support">Support</a>
       <div class="lang">
-        <button onclick="setLang('tr')">TR</button>
-        <button onclick="setLang('en')">EN</button>
+        <button type="button" data-lang="tr" aria-pressed="false">TR</button>
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
       </div>
-    </div>
+    </nav>
 
-    <div id="content"></div>
+    <main class="cards">
+      <section class="card fluxcell" id="fluxcell">
+        <a class="art" href="fluxcell/fluxcell.html" tabindex="-1" aria-hidden="true">
+          <span class="tiles">
+            <img src="assets/home/lav.webp" alt="" width="404" height="394">
+            <img src="assets/home/tas.webp" alt="" width="392" height="397">
+            <img src="assets/home/cim.webp" alt="" width="397" height="392">
+            <img src="assets/home/buz.webp" alt="" width="381" height="397">
+          </span>
+        </a>
+        <div class="info">
+          <div>
+            <h2>FluxCell</h2>
+            <p data-t="fluxcell">Merge cells of the same value and beat 125+ levels.</p>
+            <a class="more" href="fluxcell/fluxcell.html" data-t="fluxcellMore">See the game</a>
+          </div>
+          <div class="stores">
+            <a href="https://apps.apple.com/tr/app/fluxcell/id6757134440?l=tr" target="_blank" rel="noopener"><img src="assets/fluxcell/appstore.svg" alt="FluxCell – App Store" width="144" height="48"></a>
+            <a href="https://play.google.com/store/apps/details?id=com.busahub.fluxcell" target="_blank" rel="noopener"><img src="assets/fluxcell/playstore.svg" alt="FluxCell – Google Play" width="162" height="48"></a>
+          </div>
+        </div>
+      </section>
 
-    <footer>
-      © 2025 BuSa Hub Studio
-    </footer>
+      <section class="card tesbihat" id="tesbihat-pro">
+        <a class="art" href="tesbihat-pro/tesbihat_pro.html?lang=en" data-lang-link tabindex="-1" aria-hidden="true">
+          <img class="phone back" src="assets/home/tesbihat-dini-gunler.webp" alt="" width="560" height="1169">
+          <img class="phone front" src="assets/home/tesbihat-imsakiye.webp" alt="" width="560" height="1169">
+        </a>
+        <div class="info">
+          <div>
+            <h2>Tesbihat Pro</h2>
+            <p data-t="tesbihat">Prayer times, the Quran, Qibla and a dhikr counter in one app.</p>
+            <a class="more" href="tesbihat-pro/tesbihat_pro.html?lang=en" data-lang-link data-t="tesbihatMore">See the app</a>
+          </div>
+          <div class="stores">
+            <a href="https://apps.apple.com/tr/app/tesbihat-pro/id6756233128?l=tr" target="_blank" rel="noopener"><img src="assets/tesbihat-pro/appstore.svg" alt="Tesbihat Pro – App Store" width="144" height="48"></a>
+            <a href="https://play.google.com/store/apps/details?id=com.velora.tesbihat" target="_blank" rel="noopener"><img src="assets/tesbihat-pro/playstore.svg" alt="Tesbihat Pro – Google Play" width="162" height="48"></a>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
 
+  <footer id="support">
+    <span>© 2025–2027 BS Dev Games</span>
+    <div>
+      <span><b>FluxCell</b>
+        <a href="fluxcell/support.html" data-t="support">Support</a>
+        <a href="fluxcell/privacy.html" data-t="privacy">Privacy policy</a></span>
+      <span><b>Tesbihat Pro</b>
+        <a href="tesbihat-pro/support.html?lang=en" data-lang-link data-t="support">Support</a>
+        <a href="tesbihat-pro/privacy.html?lang=en" data-lang-link data-t="privacy">Privacy policy</a></span>
+    </div>
+  </footer>
+
   <script>
-    const data = {
-      tr: `
-    <h1>Mobil Uygulama & Oyun Geliştirme</h1>
-    <p>
-      BuSa Hub Studio, modern mobil uygulamalar ve oyunlar geliştiren
-      bağımsız bir yazılım stüdyosudur.  
-      iOS ve Android platformları için performans, sadelik ve kalite
-      odaklı çözümler üretir.
-    </p>
-
-    <div class="section">
-      <h2>Uygulamalar</h2>
-      <div class="app-section">
-        <a href="tesbihat-pro/tesbihat_pro.html" class="app-icon-button">
-          <img src="assets/icons/tesbihaticon.png" alt="App Icon" class="app-main-icon">
-        </a>
-        <div class="app-name">Tesbihat Pro</div>
-      </div>
-    </div>
-
-    <div class="section">
-      <h2>Oyunlar</h2>
-      <div class="app-section">
-        <a href="fluxcell/fluxcell.html" class="app-icon-button">
-          <img src="assets/icons/fluxcellicon.png" alt="App Icon" class="app-main-icon">
-        </a>
-        <div class="app-name">FluxCell</div>
-      </div>
-    </div>
-  `,
-      en: `
-    <h1>Mobile App & Game Development</h1>
-    <p>
-      BuSahub Studio is an independent software studio focused on
-      building high-quality mobile applications and games.
-      We create clean, performant solutions for iOS and Android platforms.
-    </p>
-
-    <div class="section">
-      <h2>Applications</h2>
-      <div class="app-section">
-        <a href="tesbihat-pro/tesbihat_pro.html?lang=en" class="app-icon-button">
-          <img src="assets/icons/tesbihaticon.png" alt="App Icon" class="app-main-icon">
-        </a>
-        <div class="app-name">Tesbihat Pro</div>
-      </div>
-    </div>
-
-    <div class="section">
-      <h2>Games</h2>
-      <div class="app-section">
-        <a href="fluxcell/fluxcell.html" class="app-icon-button">
-          <img src="assets/icons/fluxcellicon.png" alt="App Icon" class="app-main-icon">
-        </a>
-        <div class="app-name">FluxCell</div>
-      </div>
-    </div>
-  `
+    const texts = {
+      tr: {
+        tagline: "Mobil uygulama ve oyun geliştirme",
+        games: "Oyunlar",
+        apps: "Uygulamalar",
+        support: "Destek",
+        privacy: "Gizlilik politikası",
+        fluxcell: "Aynı değerdeki hücreleri birleştir, 125'ten fazla bölümü geç.",
+        fluxcellMore: "Oyunu incele",
+        tesbihat: "Namaz vakitleri, Kur'an\u2011ı Kerim, kıble ve zikirmatik tek uygulamada.",
+        tesbihatMore: "Uygulamayı incele"
+      },
+      en: {
+        tagline: "Mobile app and game development",
+        games: "Games",
+        apps: "Apps",
+        support: "Support",
+        privacy: "Privacy policy",
+        fluxcell: "Merge cells of the same value and beat 125+ levels.",
+        fluxcellMore: "See the game",
+        tesbihat: "Prayer times, the Quran, Qibla and a dhikr counter in one app.",
+        tesbihatMore: "See the app"
+      }
     };
 
     function setLang(lang) {
-      document.getElementById("content").innerHTML = data[lang];
-
-      // Update active button
-      document.querySelectorAll('.lang button').forEach(btn => {
-        btn.classList.remove('active');
-        if (btn.textContent === lang.toUpperCase()) {
-          btn.classList.add('active');
-        }
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-t]").forEach(el => {
+        el.textContent = texts[lang][el.dataset.t];
+      });
+      // Tesbihat Pro sayfaları dili adresten okur
+      document.querySelectorAll("[data-lang-link]").forEach(a => {
+        a.href = a.getAttribute("href").split("?")[0] + (lang === "en" ? "?lang=en" : "");
+      });
+      document.querySelectorAll(".lang button").forEach(btn => {
+        btn.setAttribute("aria-pressed", btn.dataset.lang === lang);
       });
     }
 
-    setLang("en");
+    document.querySelectorAll(".lang button").forEach(btn => {
+      btn.addEventListener("click", () => setLang(btn.dataset.lang));
+    });
+
+    // Dil: önce adresteki ?lang=, yoksa tarayıcının dili
+    const wanted = new URLSearchParams(location.search).get("lang") || navigator.language;
+    setLang(wanted.toLowerCase().startsWith("tr") ? "tr" : "en");
   </script>
 
 </body>
